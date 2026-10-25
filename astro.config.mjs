@@ -50,6 +50,7 @@ export default defineConfig({
   outDir: "./_site",
   compressHTML: false,
   devToolbar: { enabled: false },
-  server: { port: 3000 },
+  // Reachable from other devices on the network (http://<ip-of-the-machine>:3000)
+  server: { port: 3000, host: true },
   integrations: [serviceWorkerVersion],
 });

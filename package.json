@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "bun --bun astro dev",
     "serve": "bun --bun astro dev",
-    "dev:host": "bun --bun astro dev --host",
     "build": "bun --bun astro build",
     "preview": "bun --bun astro preview",
     "icons": "bun scripts/icons.ts"

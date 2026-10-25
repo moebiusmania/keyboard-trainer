@@ -71,8 +71,8 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 
 ```sh
 bun install         # installa le dipendenze (la prima volta)
-bun run serve       # sito in locale su http://localhost:3000 con ricarica automatica
-bun run dev:host    # come serve, ma raggiungibile da altri dispositivi in rete (http://<ip-della-macchina>:3000)
+bun run dev         # sito su http://localhost:3000 con ricarica automatica, raggiungibile anche da altri dispositivi in rete (http://<ip-della-macchina>:3000)
+bun run serve       # come dev
 bun run build       # genera il sito statico in _site/
 bun run icons       # rigenera le icone PNG dell'app da src/icons/*.svg
 ```
