@@ -1,4 +1,4 @@
-<svg class="mascot {{ className || '' }}" viewBox="0 0 120 132" aria-hidden="true" data-mood="happy">
+<svg class="mascot {{ className || '' }}" viewBox="0 0 120 132" aria-hidden="true" data-mood="{{ mood || 'happy' }}"{{ if size }} x="{{ x }}" y="{{ y }}" width="{{ size }}" height="{{ size * 11 / 10 }}"{{ /if }}>
   <ellipse class="mascot-shadow" cx="60" cy="126" rx="34" ry="5" />
   <g class="mascot-body">
     <g class="mascot-legs">

@@ -1,0 +1,278 @@
+<svg class="illu video-scenes video-typewriter" viewBox="0 0 960 540" role="img" aria-label="{{ title }}">
+  <!-- 1. A jump into the past: an old silent film title card -->
+  <g class="v-scene" data-scene="1" data-film data-cues="1.6 clack, 1.9 clack, 2.3 clack, 2.7 clack, 3.4 clack, 3.7 clack, 4.1 clack, 4.5 clack, 4.9 clack, 5.3 ding">
+    <rect class="tw-card" x="-10" y="-10" width="980" height="560" />
+    <rect class="tw-card-border" x="40" y="34" width="880" height="472" rx="14" />
+    <rect class="tw-card-border" x="52" y="46" width="856" height="448" rx="8" />
+    <text class="tw-card-text a-fade" style="--d: 0.3s; --dur: 1s" x="580" y="150" text-anchor="middle" font-size="34" font-style="italic">{{ labels.kicker }}</text>
+    <text class="tw-card-text a-type" style="--d: 1.5s; --dur: 1.6s; --n: {{ labels.title_1.length }}" x="580" y="260" text-anchor="middle" font-size="54">{{ labels.title_1 }}</text>
+    <text class="tw-card-text a-type" style="--d: 3.3s; --dur: 2s; --n: {{ labels.title_2.length }}" x="580" y="330" text-anchor="middle" font-size="54">{{ labels.title_2 }}</text>
+    <path class="i-yellow a-pop" style="--d: 5.3s" d="M580 380l9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3z" />
+    <g class="a-drop" style="--d: 0.2s">
+      {{ include "partials/mascot.vto" { className: "mascot--large mascot--greet", x: 80, y: 190, size: 230 } }}
+    </g>
+  </g>
+
+  <!-- 2. The parts of the typewriter -->
+  <g class="v-scene" data-scene="2" data-cues="7.6 pop, 8.6 pop, 9.6 pop, 10.6 pop, 11.6 pop, 12.6 pop">
+    <g class="a-drop" style="--d: 0.2s">
+      <rect class="i-white" x="390" y="50" width="180" height="150" rx="3" />
+      <path class="sn-f v-thin" d="M410 80h120M410 100h100M410 120h130M410 140h70" />
+      <path class="v-thick" style="stroke-width: 18" d="M236 190l-70-44" />
+      <path class="v-thick" style="stroke: var(--gray); stroke-width: 9" d="M236 190l-70-44" />
+      <rect class="i-ink" x="260" y="175" width="440" height="46" rx="23" />
+      <circle class="i-gray" cx="250" cy="198" r="28" />
+      <circle class="i-gray" cx="710" cy="198" r="28" />
+      <path class="i-green" d="M290 221H670L730 470H230z" />
+      <circle class="i-pink" cx="330" cy="248" r="24" /><circle class="i-ink" cx="330" cy="248" r="6" />
+      <circle class="i-pink" cx="630" cy="248" r="24" /><circle class="i-ink" cx="630" cy="248" r="6" />
+      <path class="i-dark-green" d="M405 232H555L535 296H425z" />
+      <path class="sn-f v-thin" d="M480 236L436 290M480 236L458 290M480 236V290M480 236L502 290M480 236L524 290" />
+      <rect class="i-pink" x="420" y="214" width="120" height="16" rx="4" />
+      <g class="v-thin">
+        {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }}<circle class="v-key" cx="{{ 305 + i * 39 }}" cy="330" r="14" />{{ /for }}
+        {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8] }}<circle class="v-key" cx="{{ 325 + i * 39 }}" cy="370" r="14" />{{ /for }}
+        {{ for i of [0, 1, 2, 3, 4, 5, 6, 7] }}<circle class="v-key" cx="{{ 345 + i * 39 }}" cy="410" r="14" />{{ /for }}
+        <rect class="v-key" x="390" y="436" width="180" height="16" rx="8" />
+      </g>
+    </g>
+    {{ include "videos/label.vto" { x: 820, y: 390, text: labels.keys, d: 7.6, line: "M772 390L670 375" } }}
+    {{ include "videos/label.vto" { x: 150, y: 300, text: labels.type_bars, d: 8.6, line: "M222 296L440 265" } }}
+    {{ include "videos/label.vto" { x: 820, y: 270, text: labels.ribbon, d: 9.6, line: "M778 268L545 222" } }}
+    {{ include "videos/label.vto" { x: 820, y: 160, text: labels.roller, d: 10.6, line: "M778 165L690 192" } }}
+    {{ include "videos/label.vto" { x: 760, y: 70, text: labels.paper, d: 11.6, line: "M718 74L572 100" } }}
+    {{ include "videos/label.vto" { x: 120, y: 100, text: labels.lever, d: 12.6, line: "M140 120L168 146" } }}
+  </g>
+
+  <!-- 3. Inside: key, lever, type bar, ribbon, paper -->
+  <g class="v-scene" data-scene="3" data-cues="4.8 tic, 5.15 clack, 8.6 pop, 10.4 pop, 13.6 pop, 14.55 tic, 14.97 clack">
+    <rect class="i-white" x="592" y="20" width="12" height="300" />
+    <circle class="i-ink" cx="656" cy="170" r="52" />
+    <circle class="i-gray" cx="656" cy="170" r="16" />
+    <rect class="i-pink" x="577" y="148" width="10" height="46" rx="3" />
+
+    <!-- Key lever: turns around its back end -->
+    <g transform="translate(470 440)">
+      <g class="v-pivot tw-key-lever" style="--d: 4.8s"><g class="v-pivot tw-key-lever" style="--d: 14.55s">
+        <path class="v-thick" style="stroke-width: 18" d="M-350-20L0 0" />
+        <path class="v-thick" style="stroke: var(--gray); stroke-width: 9" d="M-350-20L0 0" />
+      </g></g>
+      <circle class="i-ink" r="10" />
+    </g>
+    <path class="v-thick" style="stroke-width: 14" d="M385 434L408 338" />
+    <path class="v-thick" style="stroke: var(--gray); stroke-width: 6" d="M385 434L408 338" />
+    <g class="a-press" style="--d: 4.8s; --y: 16px"><g class="a-press" style="--d: 14.55s; --y: 16px">
+      <rect class="i-gray" x="112" y="380" width="16" height="44" />
+      <ellipse class="i-cream" cx="120" cy="378" rx="38" ry="14" />
+      <text class="v-key-text" x="120" y="386" text-anchor="middle" font-size="20">A</text>
+    </g></g>
+
+    <!-- Type bar: swings up to the ribbon -->
+    <g transform="translate(430 330)">
+      <g class="v-pivot tw-strike" style="--d: 4.88s"><g class="v-pivot tw-strike" style="--d: 14.68s">
+        <rect class="i-gray" x="-214" y="-7" width="214" height="14" rx="7" />
+        <rect class="i-yellow" x="-238" y="-16" width="32" height="32" rx="5" />
+      </g></g>
+      <circle class="i-ink" r="10" />
+    </g>
+
+    <g class="a-pop" style="--d: 5.15s"><g class="a-out" style="--d: 6.4s">
+      <path class="i-yellow" d="M546 120l10 22 24-4-14 20 18 16-24 2-2 24-16-18-20 12 4-24-22-10 22-8z" />
+      <text class="v-label" x="550" y="110" text-anchor="middle">TIC!</text>
+    </g></g>
+
+    {{ include "videos/label.vto" { x: 120, y: 470, text: labels.key, d: 0.8 } }}
+    {{ include "videos/label.vto" { x: 300, y: 480, text: labels.lever, d: 1.8 } }}
+    {{ include "videos/label.vto" { x: 300, y: 270, text: labels.type_bar, d: 4.2 } }}
+
+    <!-- Magnifying bubble: the letter on the type bar is mirrored -->
+    <g class="a-pop" style="--d: 8.6s">
+      <path class="v-leader" d="M200 262L194 314" />
+      <circle class="i-white" cx="230" cy="150" r="112" />
+      <rect class="i-yellow" x="148" y="88" width="78" height="86" rx="10" />
+      <text class="v-title" x="-187" y="150" font-size="64" text-anchor="middle" transform="scale(-1 1)">A</text>
+      <g class="a-pop" style="--d: 10.4s">
+        <path class="sn-f" d="M238 132h34m-10-10l10 10-10 10" />
+        <text class="v-title" x="306" y="150" font-size="64" text-anchor="middle">A</text>
+        <text class="v-label" x="230" y="222" text-anchor="middle" font-size="19">{{ labels.stamp }}</text>
+      </g>
+    </g>
+
+    <!-- The paper seen from the front -->
+    <g class="a-pop" style="--d: 13.6s">
+      <rect class="i-white" x="760" y="40" width="160" height="200" rx="3" />
+      <text class="v-label" x="840" y="276" text-anchor="middle">{{ labels.paper }}</text>
+      <text class="v-mono a-show" style="--d: 14.97s" x="840" y="170" font-size="90" text-anchor="middle">A</text>
+    </g>
+  </g>
+
+  <!-- 4. The carriage moves one step after every letter -->
+  <g class="v-scene" data-scene="4" data-cues="5.3 clack, 6.3 clack, 7.3 clack, 8.3 clack, 11.4 pop, 12.5 tic">
+    <path class="i-green" d="M100 330H860L900 560H60z" />
+    <g class="tw-carriage" style="--d: 5.6s; --dur: 4s; --n: 4; --x: -144px">
+      <g class="a-move" style="--d: 12.6s; --dur: 150ms; --x: -36px">
+        <rect class="i-white" x="300" y="30" width="400" height="240" rx="3" />
+        <rect class="i-ink" x="120" y="262" width="720" height="50" rx="25" />
+        <circle class="i-gray" cx="110" cy="287" r="30" />
+        <circle class="i-gray" cx="850" cy="287" r="30" />
+        {{ for i, letter of labels.word.split("") }}
+        <text class="v-mono a-show" style="--d: {{ 5.3 + i }}s" x="{{ 480 + i * 36 }}" y="238" font-size="44" text-anchor="middle">{{ letter }}</text>
+        {{ /for }}
+      </g>
+    </g>
+    <rect class="i-dark-green" x="450" y="318" width="60" height="24" rx="8" />
+    <rect class="i-gray tw-flick" style="--d: 5.2s; --n: 4" x="472" y="244" width="16" height="80" rx="6" />
+    <path class="i-yellow" d="M466 360l14-16 14 16z" />
+    <g class="a-pop" style="--d: 1.5s"><g class="a-float" style="--d: 1.5s">
+      <path class="i-yellow" d="M250 120h-80v-26l-50 46 50 46v-26h80z" />
+    </g></g>
+    {{ for i, letter of labels.word.split("") }}
+    <g class="a-press" style="--d: {{ 5.15 + i }}s; --y: 8px">
+      <circle class="v-key" cx="{{ 345 + i * 90 }}" cy="420" r="32" />
+      <text class="v-key-text" x="{{ 345 + i * 90 }}" y="430" text-anchor="middle">{{ letter }}</text>
+    </g>
+    {{ /for }}
+    <rect class="v-key a-press" style="--d: 12.4s; --y: 8px" x="330" y="476" width="300" height="30" rx="15" />
+    {{ include "videos/label.vto" { x: 760, y: 491, text: labels.space, d: 11.4, line: "M710 491L640 491" } }}
+  </g>
+
+  <!-- 5. DING! The bell, the lever and the new line -->
+  <g class="v-scene" data-scene="5" data-cues="1.5 ding, 5.8 tic, 6.3 zip, 7.5 tic, 12.5 pop">
+    <path class="i-green" d="M100 330H860L900 560H60z" />
+    <g transform="translate(-160 0)">
+      <g class="a-move" style="--d: 6.3s; --dur: 1s; --x: 160px; --ease: cubic-bezier(0.5, 0, 0.3, 1.2)">
+        <g class="a-move" style="--d: 7.5s; --dur: 500ms; --y: -44px">
+          <rect class="i-white" x="340" y="30" width="320" height="300" rx="3" />
+          <text class="v-mono" x="{{ 640 - labels.line.length * 18 }}" y="238">{{ labels.line }}</text>
+        </g>
+        <rect class="i-ink" x="280" y="262" width="420" height="50" rx="25" />
+        <g transform="translate(270 287)">
+          <g class="v-pivot tw-key-lever" style="--d: 5.8s; --r: 25deg">
+            <path class="v-thick" style="stroke-width: 18" d="M0 0L-60-52" />
+            <path class="v-thick" style="stroke: var(--gray); stroke-width: 9" d="M0 0L-60-52" />
+          </g>
+        </g>
+        <g class="a-spin" style="--d: 7.5s; --dur: 500ms; --r: -120deg">
+          <circle class="i-gray" cx="270" cy="287" r="30" />
+          <path class="sn-f" d="M270 263v48" />
+        </g>
+        <circle class="i-gray" cx="710" cy="287" r="30" />
+      </g>
+    </g>
+    <rect class="i-dark-green" x="450" y="318" width="60" height="24" rx="8" />
+    <path class="i-yellow" d="M466 360l14-16 14 16z" />
+    <g class="a-pop" style="--d: 1.5s"><g class="a-wobble" style="--d: 1.6s; --times: 4"><g class="a-out" style="--d: 4.5s">
+      <path class="i-yellow" d="M790 40l16 30 34-6-20 28 26 22-34 4-4 34-22-24-30 16 6-34-30-14 32-10z" />
+      <text class="v-big" x="800" y="190" text-anchor="middle">DING!</text>
+    </g></g></g>
+    <g class="a-pop" style="--d: 5.4s"><g class="a-out" style="--d: 7.4s">
+      <path class="i-yellow" d="M20 170h50v-22l40 38-40 38v-22H20z" />
+    </g></g>
+    <g class="a-pop" style="--d: 12.5s">
+      <path class="v-key" d="M760 350h130v130h-90v-60h-40z" />
+      <text class="v-label" x="845" y="400" text-anchor="middle">{{ labels.enter }} ↵</text>
+      {{ include "videos/label.vto" { x: 820, y: 510, text: labels.new_line, d: 13.3 } }}
+    </g>
+  </g>
+
+  <!-- 6. Two type bars together get stuck -->
+  <g class="v-scene" data-scene="6" data-cues="0.6 tic, 1.0 clack, 2.0 tic, 2.6 crunch, 6.9 tic, 10.4 pop, 10.6 pop, 10.8 pop, 11.0 pop, 11.2 pop, 11.4 pop">
+    <g class="a-out" style="--d: 9.8s">
+      <path class="i-dark-green" d="M760.1 225.1A290 290 0 0 1 199.9 225.1L257.8 209.5A230 230 0 0 0 702.2 209.5z" />
+      <g transform="translate(705.2 280.0) rotate(210)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(673.2 324.0) rotate(222)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(632.8 360.3) rotate(234)"><g class="v-pivot tw-rise" style="--d: 0.7s"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(585.8 387.5) rotate(246)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(534.1 404.3) rotate(258)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(480.0 410.0) rotate(270)"><g class="v-pivot tw-jam" style="--d: 2.2s"><g class="v-pivot a-wobble" style="--d: 2.6s; --times: 14"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g></g>
+      <g transform="translate(425.9 404.3) rotate(282)"><g class="v-pivot tw-jam" style="--d: 2.2s"><g class="v-pivot a-wobble" style="--d: 2.75s; --times: 14"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g></g>
+      <g transform="translate(374.2 387.5) rotate(294)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(327.2 360.3) rotate(306)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(286.8 324.0) rotate(318)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g transform="translate(254.8 280.0) rotate(330)"><g class="v-pivot tw-bar"><rect class="i-gray" x="0" y="-6" width="236" height="12" rx="6" /><rect class="i-yellow" x="228" y="-11" width="24" height="22" rx="4" /></g></g>
+      <g class="a-pop" style="--d: 2.6s"><g class="a-out" style="--d: 7.2s">
+        <path class="i-red" d="M478 110l10 24 26-6-16 22 20 16-26 2-2 26-14-20-22 14 4-26-24-8 24-10z" />
+        <text class="v-big" x="430" y="96" text-anchor="middle" style="fill: var(--red)">!!</text>
+      </g></g>
+      <g class="a-press" style="--d: 0.6s; --y: 8px"><circle class="v-key" cx="140" cy="470" r="30" /></g>
+      <g class="a-press" style="--d: 2s; --y: 8px"><circle class="v-key i-yellow" cx="230" cy="470" r="30" /></g>
+      <g class="a-press" style="--d: 2s; --y: 8px"><circle class="v-key i-yellow" cx="320" cy="470" r="30" /></g>
+      <g class="tw-poke" style="--d: 6.2s">
+        <rect class="i-skin" x="460" y="-230" width="44" height="380" rx="22" />
+        <rect class="i-white" x="470" y="104" width="24" height="30" rx="10" />
+        <g class="a-show" style="--d: 6.95s">
+          <circle class="i-ink sn" cx="470" cy="130" r="5" /><circle class="i-ink sn" cx="490" cy="118" r="4" /><circle class="i-ink sn" cx="484" cy="140" r="6" />
+        </g>
+      </g>
+    </g>
+    {{ include "partials/mascot.vto" { className: "mascot--large", x: 780, y: 330, size: 150, mood: "oh" } }}
+    {{ for i, letter of ["Q", "W", "E", "R", "T", "Y"] }}
+    <g class="a-pop" style="--d: {{ 10.4 + i * 0.2 }}s">
+      <rect class="v-key" x="{{ 175 + i * 105 }}" y="190" width="90" height="90" rx="16" />
+      <text class="v-title" x="{{ 220 + i * 105 }}" y="252" text-anchor="middle">{{ letter }}</text>
+    </g>
+    {{ /for }}
+  </g>
+
+  <!-- 7. No delete key: correction fluid -->
+  <g class="v-scene" data-scene="7" data-cues="1.5 error, 5.4 pop, 7.2 clack, 8 word">
+    <rect class="i-white" x="220" y="60" width="520" height="380" rx="3" />
+    <text class="v-mono" x="300" y="252" font-size="64">{{ labels.wrong_word }}</text>
+    <g class="a-pop" style="--d: 1.5s"><g class="a-out" style="--d: 4.8s">
+      <ellipse class="sn-f" style="stroke: var(--red); stroke-width: 6" cx="511" cy="232" rx="36" ry="46" />
+    </g></g>
+    <ellipse class="i-white a-pop" style="--d: 5.4s; stroke: var(--gray); stroke-width: 2" cx="511" cy="232" rx="26" ry="34" />
+    <text class="v-mono a-show" style="--d: 7.2s" x="492" y="252" font-size="64">{{ labels.right_letter }}</text>
+    <path class="a-pop sn-f" style="--d: 8s; stroke: var(--dark-green); stroke-width: 10" d="M560 330l30 30 60-70" />
+    <g class="tw-bottle" style="--d: 4.4s">
+      <path class="v-thick" style="stroke-width: 6" d="M520 240l40-40" />
+      <rect class="i-white" x="550" y="110" width="80" height="110" rx="14" />
+      <rect class="i-lightblue" x="550" y="140" width="80" height="44" />
+      <rect class="i-ink" x="565" y="90" width="50" height="26" rx="6" />
+      <text class="v-label" x="590" y="170" text-anchor="middle" font-size="13">{{ labels.correction }}</text>
+    </g>
+    <g class="a-pop" style="--d: 0.4s"><g class="a-float">
+      <text class="v-title" x="820" y="150" text-anchor="middle" font-size="110">?</text>
+    </g></g>
+    {{ include "partials/mascot.vto" { className: "mascot--large", x: 40, y: 330, size: 150 } }}
+  </g>
+
+  <!-- 8. Grandmother and grandchild -->
+  <g class="v-scene" data-scene="8" data-cues="1.5 pop, 3.5 pop, 4.5 pop, 7.4 confetti, 7.4 victory">
+    <g class="a-out" style="--d: 7s">
+      <g class="a-drop" style="--d: 0.2s">
+        <rect class="i-white" x="200" y="120" width="140" height="90" rx="3" />
+        <rect class="i-ink" x="150" y="200" width="240" height="30" rx="15" />
+        <path class="i-green" d="M170 230H370L410 400H130z" />
+        <circle class="i-white" cx="235" cy="280" r="20" /><circle class="i-white" cx="305" cy="280" r="20" />
+        <path class="sn-f" d="M255 280h30" />
+        <circle class="i-ink sn" cx="235" cy="282" r="7" /><circle class="i-ink sn" cx="305" cy="282" r="7" />
+        <path class="sn-f" d="M245 330q25 18 50 0" />
+        <text class="v-key-text a-pop" style="--d: 4.5s" x="270" y="378" text-anchor="middle" font-size="22">QWERTY</text>
+      </g>
+      {{ include "videos/label.vto" { x: 270, y: 450, text: labels.grandma, d: 1 } }}
+      <g class="a-drop" style="--d: 0.6s">
+        <rect class="i-lightblue" x="540" y="210" width="300" height="190" rx="20" />
+        <circle class="i-ink sn" cx="650" cy="250" r="8" /><circle class="i-ink sn" cx="730" cy="250" r="8" />
+        <path class="sn-f" d="M665 272q25 18 50 0" />
+        <g class="v-thin">
+          {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }}<rect class="v-key" x="{{ 556 + i * 27 }}" y="298" width="22" height="22" rx="4" />{{ /for }}
+          {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8] }}<rect class="v-key" x="{{ 566 + i * 27 }}" y="326" width="22" height="22" rx="4" />{{ /for }}
+          <rect class="v-key" x="610" y="356" width="160" height="22" rx="6" />
+        </g>
+        <text class="v-key-text a-pop" style="--d: 4.5s" x="690" y="196" text-anchor="middle" font-size="22">QWERTY</text>
+      </g>
+      {{ include "videos/label.vto" { x: 690, y: 450, text: labels.grandchild, d: 1.4 } }}
+      <g class="a-pop" style="--d: 1.5s"><g class="a-pulse">
+        <path class="i-pink" d="M480 310c-40-28-50-60-26-74 14-8 26 0 26 12 0-12 12-20 26-12 24 14 14 46-26 74z" />
+      </g></g>
+    </g>
+    <g class="a-pop" style="--d: 7.2s">
+      <rect class="i-yellow" x="300" y="70" width="360" height="90" rx="45" />
+      <text class="v-title" x="480" y="132" text-anchor="middle">{{ labels.your_turn }}</text>
+    </g>
+    <g class="a-drop" style="--d: 7.4s"><g class="a-float" style="--d: 7.4s">
+      {{ include "partials/mascot.vto" { className: "mascot--large mascot--greet", x: 380, y: 190, size: 200 } }}
+    </g></g>
+  </g>
+</svg>

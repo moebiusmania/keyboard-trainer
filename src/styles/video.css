@@ -1,0 +1,665 @@
+/* ---------- Videos: SVG scenes moved by one clock (js/video.js) ---------- */
+.video-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.player {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.player-screen {
+  display: grid;
+  overflow: hidden;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  box-shadow: 0.5rem 0.6rem 0 var(--ink);
+
+  &:fullscreen {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    & .player-stage {
+      flex: 1;
+      aspect-ratio: auto;
+      min-block-size: 0;
+    }
+  }
+}
+
+.player-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 18px, color-mix(in oklch, var(--white) 18%, transparent) 18px 36px),
+    var(--tint);
+  border-block-end: var(--border);
+}
+
+.player .video-scenes {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  overflow: hidden;
+  transition: filter 400ms;
+}
+
+.player[data-film] .video-scenes {
+  filter: sepia(0.75) contrast(1.05);
+}
+
+.player-film {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(transparent 55%, rgb(40 25 10 / 0.45));
+  transition: opacity 400ms;
+
+  .player[data-film] & {
+    opacity: 1;
+  }
+}
+
+/* Big button in the middle: before starting, while paused and at the end */
+.player-start {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  transition: opacity 250ms, scale 300ms var(--spring);
+
+  .player[data-state="playing"] & {
+    opacity: 0;
+    scale: 0.6;
+    pointer-events: none;
+  }
+
+  &:hover .player-start-icon {
+    scale: 1.1;
+    rotate: -4deg;
+  }
+}
+
+.player-start-icon {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(4.5rem, 3rem + 6vw, 7rem);
+  aspect-ratio: 1;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  transition: scale 250ms var(--spring), rotate 250ms var(--spring);
+
+  &::before {
+    content: "";
+    inline-size: 38%;
+    aspect-ratio: 1;
+    margin-inline-start: 12%;
+    background: var(--ink);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .player[data-state="ready"] & {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+.player-start-text {
+  padding: 0.2em 0.9em;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-small);
+}
+
+.player-start-text--again,
+.player:is([data-state="paused"], [data-state="playing"]) .player-start-text--watch {
+  display: none;
+}
+
+.player[data-state="ended"] {
+  & .player-start-text--watch { display: none; }
+  & .player-start-text--again { display: block; }
+}
+
+/* Captions: what the narrator says */
+.player-caption {
+  display: grid;
+  place-items: center;
+  min-block-size: calc(2lh + 1.6rem);
+  padding: 0.8rem clamp(1rem, 3vw, 2rem);
+  font-size: clamp(1.1rem, 0.85rem + 1.1vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  background: var(--white);
+  border-block-end: var(--border);
+
+  &.is-new {
+    animation: rise-up 400ms var(--spring);
+  }
+
+  .player-screen:fullscreen & {
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem);
+  }
+}
+
+/* Control bar */
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  padding: 0.7rem clamp(0.7rem, 2vw, 1.2rem);
+  background: var(--cream);
+
+  & button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 3rem;
+    aspect-ratio: 1;
+    padding: 0;
+    background: var(--white);
+    border: var(--border);
+    border-radius: 50%;
+    box-shadow: var(--shadow-small);
+    transition: transform 200ms var(--spring);
+
+    &:hover {
+      transform: scale(1.1) rotate(-6deg);
+    }
+
+    &:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+  }
+
+  & svg {
+    inline-size: 1.5rem;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.player-play {
+  .player-bar & {
+    inline-size: 3.6rem;
+    background: var(--yellow);
+  }
+
+  & path {
+    fill: var(--ink);
+  }
+
+  & .icon-pause,
+  .player[data-state="playing"] & .icon-play {
+    display: none;
+  }
+
+  .player[data-state="playing"] & .icon-pause {
+    display: block;
+  }
+}
+
+.player-voice {
+  & .head {
+    fill: var(--skin);
+  }
+
+  & .muted {
+    display: none;
+  }
+
+  &[aria-pressed="false"] {
+    & .waves { display: none; }
+    & .muted { display: block; stroke: var(--red); }
+    & .head { fill: var(--gray); }
+  }
+}
+
+.player-time {
+  flex: none;
+  min-inline-size: 5.5ch;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.95em;
+  text-align: center;
+
+  @media (width < 34rem) {
+    display: none;
+  }
+}
+
+.player-progress {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: center;
+
+  & input {
+    --progress: 0;
+    inline-size: 100%;
+    block-size: 2rem;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    appearance: none;
+
+    &::-webkit-slider-runnable-track {
+      block-size: 0.9rem;
+      background: linear-gradient(to right, var(--tint) calc(var(--progress) * 100%), var(--white) 0);
+      border: var(--border);
+      border-radius: 999px;
+    }
+
+    &::-moz-range-track {
+      block-size: 0.9rem;
+      background: linear-gradient(to right, var(--tint) calc(var(--progress) * 100%), var(--white) 0);
+      border: var(--border);
+      border-radius: 999px;
+    }
+
+    &::-webkit-slider-thumb {
+      inline-size: 1.6rem;
+      aspect-ratio: 1;
+      margin-block-start: calc(-0.8rem + 0.45rem - var(--border-width));
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: 50%;
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      inline-size: 1.6rem;
+      block-size: 1.6rem;
+      box-sizing: border-box;
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: 50%;
+    }
+  }
+}
+
+/* Chapter marks on the bar */
+.player-tick {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(0.8rem + (100% - 1.6rem) * var(--at, 0));
+  z-index: 1;
+  inline-size: 3px;
+  block-size: 1.4rem;
+  translate: -50% -50%;
+  background: var(--ink);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Chapters under the video */
+.chapters-title {
+  margin-block-end: 0.6rem;
+  font-size: 1.3rem;
+}
+
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+
+  & button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+    font-weight: 600;
+    background: var(--white);
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-small);
+    transition: transform 180ms var(--spring), background 200ms;
+
+    &:hover {
+      transform: translateY(-2px) rotate(-1.5deg);
+    }
+
+    &[aria-current] {
+      background: var(--tint);
+    }
+  }
+}
+
+.chapter-number {
+  display: grid;
+  place-items: center;
+  inline-size: 1.8rem;
+  aspect-ratio: 1;
+  font-size: 0.9rem;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.player .arrows-hint {
+  margin-block-start: 1rem;
+}
+
+.transcript {
+  padding: 1rem 1.3rem;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+
+  & summary {
+    font-family: var(--font-headings);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  & h3 {
+    margin-block: 1rem 0.3rem;
+  }
+
+  & p + p {
+    margin-block-start: 0.4em;
+  }
+}
+
+/* ---------- Scenes ---------- */
+.video-scenes {
+  /* Every scene sets --t0, its start in the video; --d is the delay inside the scene */
+  --t0: 0s;
+
+  & .v-scene {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 400ms, visibility 0s 400ms;
+
+    &.is-on {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 400ms;
+    }
+  }
+
+  /* Rotates around (0, 0) of its own coordinates: the pivot is set by the parent transform */
+  & .v-pivot {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  & .v-label {
+    font-family: var(--font-headings);
+    font-weight: 600;
+    font-size: 21px;
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  & .v-pill { fill: var(--white); stroke-width: 3; }
+  & .v-leader { fill: none; stroke-width: 3; stroke-dasharray: 2 7; }
+  & .v-title { font-family: var(--font-headings); font-weight: 700; font-size: 46px; fill: var(--ink); stroke: none; }
+  & .v-big { font-family: var(--font-headings); font-weight: 700; font-size: 34px; fill: var(--ink); stroke: none; }
+  & .v-key-text { font-family: var(--font-letters); font-weight: 700; font-size: 26px; fill: var(--ink); stroke: none; }
+  & .v-mono { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 30px; fill: var(--ink); stroke: none; }
+  & .v-key { fill: var(--paper); }
+  & .v-thin { stroke-width: 2.5; }
+  & .v-thick { stroke-width: 8; fill: none; }
+  & .i-red { fill: var(--red); }
+  & .i-skin { fill: var(--skin); }
+
+  /* Animations: start at --t0 + --d and wait until then */
+  & .a-pop { animation: v-pop 600ms var(--spring) calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-fade { animation: v-fade var(--dur, 500ms) ease calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-out { animation: v-out var(--dur, 400ms) ease calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-show { animation: v-fade 1ms linear calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-drop { animation: v-drop 700ms var(--spring) calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-move { animation: v-move var(--dur, 800ms) var(--ease, var(--smooth)) calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-press { animation: v-press 350ms ease-in-out calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-spin { animation: v-spin var(--dur, 800ms) var(--smooth) calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-type { animation: v-type var(--dur, 2s) steps(var(--n, 10)) calc(var(--t0) + var(--d, 0s)) both; }
+  & .a-blink { animation: flash 0.8s steps(1) calc(var(--t0) + var(--d, 0s)) infinite both; }
+  & .a-wobble { animation: tremble 300ms ease-in-out calc(var(--t0) + var(--d, 0s)) var(--times, 3) both; }
+  & .a-float { animation: v-float 2.4s ease-in-out calc(var(--t0) + var(--d, 0s)) infinite both; }
+  & .a-pulse { animation: pulse 1s ease-in-out calc(var(--t0) + var(--d, 0s)) var(--times, infinite) both; }
+}
+
+@keyframes v-pop {
+  from { scale: 0; opacity: 0; }
+}
+
+@keyframes v-fade {
+  from { opacity: 0; }
+}
+
+@keyframes v-out {
+  to { opacity: 0; }
+}
+
+@keyframes v-drop {
+  from { translate: 0 -80px; opacity: 0; }
+}
+
+@keyframes v-move {
+  to { translate: var(--x, 0) var(--y, 0); }
+}
+
+@keyframes v-press {
+  50% { translate: 0 var(--y, 10px); }
+}
+
+@keyframes v-spin {
+  to { rotate: var(--r, 360deg); }
+}
+
+@keyframes v-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes v-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* ---------- Typewriter ---------- */
+.video-typewriter {
+  & .tw-card { fill: var(--ink); }
+  & .tw-card-border { fill: none; stroke: var(--cream); stroke-width: 3; }
+  & .tw-card-text { font-family: var(--font-headings); font-weight: 700; fill: var(--cream); stroke: none; }
+
+  /* Type bars at rest lie down: seen from the front they look short */
+  & .tw-bar { scale: 0.32 1; }
+
+  /* The type bar swings up to the paper and falls back */
+  & .tw-strike { animation: tw-strike 600ms ease-in-out calc(var(--t0) + var(--d, 0s)) both; }
+
+  & .tw-key-lever { animation: tw-lever 600ms ease-in-out calc(var(--t0) + var(--d, 0s)) both; }
+
+  /* One step to the left after every letter */
+  & .tw-carriage {
+    animation: tw-carriage var(--dur) steps(var(--n), jump-start) calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  /* The little type bar that hits the paper, once per letter */
+  & .tw-flick {
+    transform-origin: 50% 100%;
+    animation: tw-flick 1s ease-out calc(var(--t0) + var(--d, 0s)) var(--n, 1) both;
+  }
+
+  /* Two type bars rising together, stuck, then freed */
+  & .tw-jam {
+    animation: tw-jam 5.2s ease-in-out calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  & .tw-rise {
+    animation: tw-rise 900ms ease-in-out calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  & .tw-poke {
+    animation: tw-poke 1.8s ease-in-out calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  & .tw-bottle {
+    animation: tw-bottle 2.4s ease-in-out calc(var(--t0) + var(--d, 0s)) both;
+  }
+}
+
+@keyframes tw-strike {
+  45% { rotate: 135deg; }
+}
+
+@keyframes tw-lever {
+  40%, 50% { rotate: var(--r, -3deg); }
+}
+
+@keyframes tw-carriage {
+  to { translate: var(--x) 0; }
+}
+
+@keyframes tw-flick {
+  0% { scale: 1 0; }
+  10%, 18% { scale: 1 1; }
+  35%, 100% { scale: 1 0; }
+}
+
+@keyframes tw-jam {
+  0% { scale: 0.32 1; }
+  6%, 90% { scale: 0.86 1; }
+  100% { scale: 0.32 1; }
+}
+
+@keyframes tw-rise {
+  0%, 100% { scale: 0.32 1; }
+  40% { scale: 0.92 1; }
+}
+
+@keyframes tw-poke {
+  0%, 100% { translate: 360px -300px; }
+  40%, 60% { translate: 0 0; }
+}
+
+@keyframes tw-bottle {
+  0% { translate: 300px 0; rotate: 0deg; }
+  25%, 60% { translate: 0 0; rotate: -20deg; }
+  100% { translate: 300px 0; rotate: 0deg; }
+}
+
+/* ---------- Computer keyboard ---------- */
+.video-keyboard {
+  & .kb-board { fill: oklch(55% 0.03 265); }
+  & .kb-sheet { fill: color-mix(in oklch, var(--lightblue) 70%, var(--white)); }
+  & .kb-trace { fill: none; stroke: oklch(70% 0.04 75); stroke-width: 6; }
+  & .kb-dome { fill: oklch(45% 0.03 265); }
+  & .kb-contact { fill: oklch(75% 0.02 265); }
+  & .kb-screen { fill: oklch(30% 0.06 160); }
+  & .kb-screen-text { font-family: ui-monospace, "Courier New", monospace; font-weight: 700; font-size: 44px; fill: oklch(88% 0.2 150); stroke: none; }
+
+  /* Electricity running along the wires */
+  & .kb-current {
+    fill: none;
+    stroke: var(--yellow);
+    stroke-width: 6;
+    stroke-dasharray: 10 16;
+    animation:
+      v-fade 1ms linear calc(var(--t0) + var(--d, 0s)) both,
+      kb-flow 0.6s linear calc(var(--t0) + var(--d, 0s)) infinite both;
+  }
+
+  /* The key goes down and comes back: the rubber dome squashes */
+  & .kb-press {
+    animation: kb-press var(--dur, 5s) ease-in-out calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  & .kb-squash {
+    transform-origin: 50% 100%;
+    animation: kb-squash var(--dur, 5s) ease-in-out calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  & .kb-bend {
+    animation: kb-bend var(--dur, 5s) ease-in-out calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  /* The brain checks one column after the other */
+  & .kb-scan {
+    animation: kb-scan 0.9s steps(5, jump-none) calc(var(--t0) + var(--d, 0s)) var(--times, infinite) both;
+  }
+
+  & .kb-shrink {
+    animation: kb-shrink 1.2s var(--smooth) calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  & .kb-explode {
+    animation: kb-explode 1.2s var(--spring) calc(var(--t0) + var(--d, 0s)) both;
+  }
+
+  & .kb-blink {
+    transform-origin: 50% 50%;
+    animation: kb-blink 0.35s ease-in-out calc(var(--t0) + var(--d, 0s)) 2 both;
+  }
+}
+
+@keyframes kb-flow {
+  to { stroke-dashoffset: -26; }
+}
+
+@keyframes kb-press {
+  0%, 100% { translate: 0 0; }
+  8%, 70% { translate: 0 var(--y, 40px); }
+  78% { translate: 0 0; }
+}
+
+@keyframes kb-squash {
+  0%, 100% { scale: 1 1; }
+  8%, 70% { scale: 1.15 0.45; }
+  78% { scale: 1 1; }
+}
+
+@keyframes kb-bend {
+  0%, 6%, 74%, 100% { translate: 0 0; }
+  10%, 70% { translate: 0 var(--y, 18px); }
+}
+
+@keyframes kb-scan {
+  from { translate: 0 0; }
+  to { translate: var(--x, 400px) 0; }
+}
+
+@keyframes kb-explode {
+  from { translate: 0 0; }
+  to { translate: 0 var(--y, 0); }
+}
+
+@keyframes kb-blink {
+  50% { scale: 1 0.1; }
+}
+
+@keyframes kb-shrink {
+  to { translate: var(--x) var(--y); scale: 0.35; }
+}

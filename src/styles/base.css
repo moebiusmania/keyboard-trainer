@@ -70,10 +70,11 @@ a {
   display: none !important;
 }
 
+/* The videos are exempt: they only move when started, and they can be paused */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :not(.video-scenes, .video-scenes *),
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

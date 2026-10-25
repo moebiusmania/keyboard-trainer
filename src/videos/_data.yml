@@ -1,0 +1,13 @@
+layout: layouts/video.vto
+area: video
+texts:
+  watch: Guarda il video
+  watch_again: Guarda di nuovo
+  play: Guarda
+  pause: Pausa
+  progress: Avanzamento del video
+  voice: Voce che legge
+  fullscreen: Schermo intero
+  chapters: I capitoli
+  transcript: Leggi tutto il testo del video
+  keys_hint: "⌨️ Premi SPAZIO per fermare o far ripartire il video, le frecce ← → per andare avanti e indietro"

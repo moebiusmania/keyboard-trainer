@@ -1,0 +1,6 @@
+{{ set w = text.length * 11 + 34 }}
+<g class="a-pop" style="--d: {{ d }}s">
+  {{ if line }}<path class="v-leader" d="{{ line }}" />{{ /if }}
+  <rect class="v-pill" x="{{ x - w / 2 }}" y="{{ y - 19 }}" width="{{ w }}" height="38" rx="19" />
+  <text class="v-label" x="{{ x }}" y="{{ y + 7 }}" text-anchor="middle">{{ text }}</text>
+</g>

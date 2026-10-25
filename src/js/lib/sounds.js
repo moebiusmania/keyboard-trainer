@@ -40,6 +40,19 @@ const effects = {
     note(1320, { duration: 0.12, type: "triangle", volume: 0.1, delay: 0.06 });
   },
   life: () => note(400, { duration: 0.4, type: "sawtooth", volume: 0.05, end: 90 }),
+  // Used by the videos
+  clack: () => {
+    note(160, { duration: 0.06, type: "square", volume: 0.06, end: 80 });
+    note(1400, { duration: 0.04, type: "triangle", volume: 0.08, end: 900 });
+  },
+  zip: () => note(260, { duration: 0.7, type: "sawtooth", volume: 0.03, end: 1100 }),
+  crunch: () => [0, 0.07, 0.15].forEach((delay) => note(140, { duration: 0.08, type: "square", volume: 0.05, delay, end: 70 })),
+  zap: () => {
+    note(700, { duration: 0.2, type: "sawtooth", volume: 0.04, end: 2400 });
+    note(2400, { duration: 0.15, type: "square", volume: 0.02, delay: 0.05, end: 900 });
+  },
+  blip: () => note(990, { duration: 0.1, type: "sine", volume: 0.1, end: 1320 }),
+  whoosh: () => note(900, { duration: 0.5, type: "triangle", volume: 0.05, end: 120 }),
   victory: () => {
     [523, 659, 784, 1047].forEach((f, i) => note(f, { duration: 0.25, type: "triangle", volume: 0.12, delay: i * 0.12 }));
     note(1568, { duration: 0.6, volume: 0.08, delay: 0.5 });

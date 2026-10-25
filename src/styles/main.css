@@ -12,4 +12,5 @@
 @import url("story.css") layer(pages);
 @import url("trainer.css") layer(pages);
 @import url("keyboard.css") layer(pages);
+@import url("video.css") layer(pages);
 @import url("utilities.css") layer(utilities);
