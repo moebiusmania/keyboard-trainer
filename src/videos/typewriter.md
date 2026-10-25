@@ -4,6 +4,8 @@ url: /video/macchina-da-scrivere/
 description: "Un video di due minuti per scoprire cosa succede dentro una macchina da scrivere: tasti, martelletti, nastro, carrello e campanello."
 color: green
 scenes_file: typewriter
+order: 1
+illustration: typewriter
 
 # Words written inside the drawings
 labels:

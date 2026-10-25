@@ -1,0 +1,39 @@
+---
+import Base from "./Base.astro";
+import Illustration from "../components/Illustration.astro";
+import { md, search, url } from "../lib/site.ts";
+
+const { page } = Astro.props;
+const { title, area, color, texts } = page;
+const videos = search("layout=video", "order");
+
+function minutes(video) {
+  const seconds = video.scenes.reduce((total, scene) => total + scene.duration, 0);
+  return Math.max(1, Math.round(seconds / 60));
+}
+---
+<Base page={page}>
+<section class="video-list" data-color={color}>
+  <header class="page-header">
+    <h1 style={`view-transition-name: title-${area}`}>{title}</h1>
+    <div class="page-intro" set:html={md(page.content)}></div>
+  </header>
+
+  <ul class="areas" role="list">
+    {videos.map((video, i) => <Fragment>
+    <li class="area" data-color={video.color} style={`--i: ${i}`}>
+      <a class="area-link" href={url(video.url)}>
+        <span class="area-number" aria-hidden="true">{i + 1}</span>
+        <span class="area-icon" aria-hidden="true"><Illustration name={video.illustration} /></span>
+        <h2 class="area-title">{video.title}</h2>
+        <p class="area-text">{video.description}</p>
+        <span class="area-footer">
+          <span class="label">⏱ {minutes(video)} {texts.minutes}</span>
+          <span class="area-action">{texts.watch} <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </li>
+    </Fragment>)}
+  </ul>
+</section>
+</Base>

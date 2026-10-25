@@ -133,6 +133,8 @@ Nomi di file, cartelle, chiavi del frontmatter e codice sono in inglese; i testi
 | `src/training/lessons/*.md` | Una lezione per file |
 | `src/challenge/index.md` | Testi della sfida: punteggi, record, bacheca |
 | `src/challenge/levels/*.md` | Un livello per file |
+| `src/videos/index.md` | Pagina con l'elenco dei video |
+| `src/videos/*.md` | Un video per file: titolo, capitoli, sottotitoli e tempi (`order`, `illustration`, `color`, `labels`, `scenes`) |
 
 I file dentro `slides/`, `lessons/`, `levels/` e `texts/` non diventano pagine. Hanno `contentOnly: true` (impostato nei `_data.yml`), quindi i layout li leggono con `search` ma non diventano pagine. I valori di un `_data.yml` valgono per tutti i file della sua cartella e delle sottocartelle.
 

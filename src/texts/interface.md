@@ -19,6 +19,8 @@ menu:
     text: Home
   - url: /storia/
     text: Storia
+  - url: /video/
+    text: Video
   - url: /allenamento/
     text: Allenamento
   - url: /sfida/

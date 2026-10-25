@@ -59,7 +59,7 @@ const pageDescription = page.description || ui.description;
     <nav class="menu" aria-label="Menu">
       <ul>
         {ui.menu.map((item) => <Fragment>
-        <li><a href={url(item.url)} aria-current={item.url == page.url ? "page" : undefined}>{item.text}</a></li>
+        <li><a href={url(item.url)} aria-current={item.url == page.url || (item.url != "/" && page.url.startsWith(item.url)) ? "page" : undefined}>{item.text}</a></li>
         </Fragment>)}
       </ul>
     </nav>

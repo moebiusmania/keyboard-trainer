@@ -5,6 +5,7 @@ import Home from "../layouts/Home.astro";
 import Story from "../layouts/Story.astro";
 import Trainer from "../layouts/Trainer.astro";
 import Video from "../layouts/Video.astro";
+import Videos from "../layouts/Videos.astro";
 import { published } from "../lib/site.ts";
 
 export function getStaticPaths() {
@@ -14,7 +15,7 @@ export function getStaticPaths() {
   }));
 }
 
-const layouts = { home: Home, story: Story, trainer: Trainer, video: Video };
+const layouts = { home: Home, story: Story, trainer: Trainer, video: Video, videos: Videos };
 const { page } = Astro.props;
 const Layout = layouts[page.layout as keyof typeof layouts];
 ---

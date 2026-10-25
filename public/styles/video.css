@@ -663,3 +663,15 @@
 @keyframes kb-shrink {
   to { translate: var(--x) var(--y); scale: 0.35; }
 }
+
+/* ---------- List of the videos ---------- */
+.video-list {
+  & .areas {
+    margin-block-start: 0;
+  }
+
+  /* The drawings of the story are wider than the icons of the home page */
+  & .area-icon {
+    inline-size: min(100%, 14rem);
+  }
+}

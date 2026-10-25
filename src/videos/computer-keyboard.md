@@ -4,6 +4,8 @@ url: /video/tastiera-del-computer/
 description: "Un video di due minuti per seguire il viaggio di una lettera: dal tasto, dentro la tastiera, fino allo schermo del computer."
 color: purple
 scenes_file: computer-keyboard
+order: 2
+illustration: keyboard
 
 # Words written inside the drawings
 labels:

@@ -128,6 +128,7 @@
 }
 
 [data-area="story"] { --tint-area: var(--blue); }
+[data-area="video"] { --tint-area: var(--green); }
 [data-area="training"] { --tint-area: var(--yellow); }
 [data-area="challenge"] { --tint-area: var(--pink); }
 

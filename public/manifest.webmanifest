@@ -20,6 +20,7 @@
   ],
   "shortcuts": [
     { "name": "Storia", "url": "storia/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Video", "url": "video/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Allenamento", "url": "allenamento/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Sfida", "url": "sfida/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
