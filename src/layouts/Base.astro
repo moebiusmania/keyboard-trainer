@@ -1,0 +1,88 @@
+---
+import Mascot from "../components/Mascot.astro";
+import { ui, url } from "../lib/site.ts";
+
+const { page, script } = Astro.props;
+const { title, area } = page;
+const pageDescription = page.description || ui.description;
+---
+<!doctype html>
+<html lang={page.lang} data-area={area || 'home'}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title == ui.site_name ? `${ui.site_name} · ${ui.description}` : `${title} · ${ui.site_name}`}</title>
+  <meta name="description" content={pageDescription}>
+  <link rel="canonical" href={url(page.url, true)}>
+
+  <!-- Preview when the link is shared (Open Graph and X/Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content={ui.site_name}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={pageDescription}>
+  <meta property="og:url" content={url(page.url, true)}>
+  <meta property="og:image" content={url(ui.preview.image, true)}>
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={ui.preview.alt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml">
+
+  <!-- Installable app (PWA) -->
+  <link rel="manifest" href={url("/manifest.webmanifest")}>
+  <meta name="theme-color" content="#fdf6e8">
+  <meta name="application-name" content={ui.site_name}>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content={ui.site_name}>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href={url("/icons/apple-touch-icon.png")}>
+
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=andika:400,700|fredoka:400,500,600,700&display=swap">
+  <link rel="stylesheet" href={url("/styles/main.css")}>
+  <script is:inline>
+    try { if (JSON.parse(localStorage.getItem("tasto-dopo-tasto:audio")) === false) document.documentElement.dataset.audio = "off"; } catch {}
+  </script>
+  <script is:inline type="module" src={url("/js/common.js")}></script>
+  {script && <script is:inline type="module" src={url(script)}></script>}
+</head>
+<body>
+  <a class="skip" href="#content">{ui.skip_to_content}</a>
+  <header class="header">
+    <a class="logo" href={url("/")} aria-label={`${ui.site_name} – ${ui.menu[0].text}`}>
+      <Mascot className="mascot--logo" />
+      <span class="logo-text">{ui.site_name}</span>
+    </a>
+    <nav class="menu" aria-label="Menu">
+      <ul>
+        {ui.menu.map((item) => <Fragment>
+        <li><a href={url(item.url)} aria-current={item.url == page.url ? "page" : undefined}>{item.text}</a></li>
+        </Fragment>)}
+      </ul>
+    </nav>
+    <button class="audio-button" type="button" aria-pressed="true" aria-label={ui.audio} title={ui.audio}>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path class="speaker" d="M5 12h6l7-6v20l-7-6H5z" />
+        <path class="waves" d="M22 11q4 5 0 10M25.5 7.5q7 8.5 0 17" />
+        <path class="muted" d="M22 12l8 8M30 12l-8 8" />
+      </svg>
+    </button>
+  </header>
+
+  <main id="content" class="content">
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <p>{ui.footer}</p>
+    <p class="footer-license">
+      {ui.license.authors} ·
+      {ui.license.before} <a rel="license" href={ui.license.url}>{ui.license.name}</a>:
+      {ui.license.after}
+    </p>
+  </footer>
+</body>
+</html>

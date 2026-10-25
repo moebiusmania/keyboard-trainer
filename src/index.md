@@ -1,5 +1,5 @@
 ---
-layout: layouts/home.vto
+layout: home
 title: Tasto dopo tasto
 big_title: Tasto dopo tasto
 subtitle: Impara ad usare la tastiera giocando!

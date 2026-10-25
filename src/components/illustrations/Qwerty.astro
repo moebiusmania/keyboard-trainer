@@ -1,13 +1,13 @@
 <svg class="illu illu-qwerty" viewBox="0 0 400 300" role="img" aria-label="I tasti Q W E R T Y e i martelletti di una macchina da scrivere che si incastrano">
   <circle class="i-background sn" cx="200" cy="150" r="130" />
   <g class="qwerty-row">
-    {{ for i, l of ["Q", "W", "E", "R", "T", "Y"] }}
-    <g class="bigkey" style="--i: {{ i }}">
-      <rect class="i-orange" x="{{ 24 + i * 60 }}" y="34" width="52" height="56" rx="10" />
-      <rect class="i-paper" x="{{ 30 + i * 60 }}" y="30" width="40" height="44" rx="8" />
-      <text class="illu-text illu-text--large" x="{{ 50 + i * 60 }}" y="63" text-anchor="middle">{{ l }}</text>
+    {(["Q", "W", "E", "R", "T", "Y"]).map((l, i) => <Fragment>
+    <g class="bigkey" style={`--i: ${i}`}>
+      <rect class="i-orange" x={24 + i * 60} y="34" width="52" height="56" rx="10" />
+      <rect class="i-paper" x={30 + i * 60} y="30" width="40" height="44" rx="8" />
+      <text class="illu-text illu-text--large" x={50 + i * 60} y="63" text-anchor="middle">{l}</text>
     </g>
-    {{ /for }}
+    </Fragment>)}
   </g>
   <g class="basket">
     <path class="i-gray" d="M70 270a130 70 0 0 1 260 0z" />

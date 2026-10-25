@@ -1,9 +1,8 @@
 // Renders the PNG app icons (PWA manifest, iOS home screen) from the SVG sources.
-// Run with `deno task icons` after changing an SVG in src/icons/.
-import { Resvg } from "npm:@resvg/resvg-wasm@2.6.2";
-import { initWasm } from "npm:@resvg/resvg-wasm@2.6.2";
+// Run with `bun run icons` after changing an SVG in src/icons/.
+import { initWasm, Resvg } from "@resvg/resvg-wasm";
 
-await initWasm(fetch("https://unpkg.com/@resvg/resvg-wasm@2.6.2/index_bg.wasm"));
+await initWasm(Bun.file(Bun.resolveSync("@resvg/resvg-wasm/index_bg.wasm", import.meta.dir)).arrayBuffer());
 
 const icons: [source: string, size: number, output: string][] = [
   ["icon.svg", 192, "icon-192.png"],
@@ -13,11 +12,12 @@ const icons: [source: string, size: number, output: string][] = [
   ["apple-touch-icon.svg", 180, "apple-touch-icon.png"],
 ];
 
-const dir = new URL("../src/icons/", import.meta.url);
+const sources = new URL("../src/icons/", import.meta.url);
+const outputs = new URL("../public/icons/", import.meta.url);
 
 for (const [source, size, output] of icons) {
-  const svg = await Deno.readTextFile(new URL(source, dir));
+  const svg = await Bun.file(new URL(source, sources)).text();
   const png = new Resvg(svg, { fitTo: { mode: "width", value: size } }).render().asPng();
-  await Deno.writeFile(new URL(output, dir), png);
+  await Bun.write(new URL(output, outputs), png);
   console.log(`${output} (${size}×${size})`);
 }

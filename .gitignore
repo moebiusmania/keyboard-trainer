@@ -1,3 +1,4 @@
 _site/
-_cache/
+node_modules/
+.astro/
 .DS_Store

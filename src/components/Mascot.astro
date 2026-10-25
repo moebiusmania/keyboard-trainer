@@ -1,4 +1,9 @@
-<svg class="mascot {{ className || '' }}" viewBox="0 0 120 132" aria-hidden="true" data-mood="{{ mood || 'happy' }}"{{ if size }} x="{{ x }}" y="{{ y }}" width="{{ size }}" height="{{ size * 11 / 10 }}"{{ /if }}>
+---
+// Tastino. Inside an SVG scene it can be placed with x, y and size.
+const { className, mood, size, x, y } = Astro.props;
+const place = size ? { x, y, width: size, height: size * 11 / 10 } : {};
+---
+<svg class={`mascot ${className || ''}`} viewBox="0 0 120 132" aria-hidden="true" data-mood={mood || 'happy'} {...place}>
   <ellipse class="mascot-shadow" cx="60" cy="126" rx="34" ry="5" />
   <g class="mascot-body">
     <g class="mascot-legs">

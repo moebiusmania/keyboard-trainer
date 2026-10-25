@@ -1,5 +1,5 @@
 ---
-layout: layouts/trainer.vto
+layout: trainer
 title: Allenamento
 url: /allenamento/
 description: "Nove lezioni facili facili per imparare a mettere le dita al posto giusto. Alla fine vinci un distintivo!"

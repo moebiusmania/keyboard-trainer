@@ -11,11 +11,11 @@
       <rect class="i-yellow sn-l" x="160" y="144" width="52" height="16" rx="8" />
     </g>
     <g class="minikeys-v">
-      {{ for r of [0, 1, 2] }}
-      {{ for c of [0, 1, 2, 3, 4, 5, 6, 7, 8] }}
-      <rect class="i-white sn-l" x="{{ 44 + c * 19.5 + r * 4 }}" y="{{ 168 + r * 20 }}" width="16" height="16" rx="3" />
-      {{ /for }}
-      {{ /for }}
+      {([0, 1, 2]).map((r) => <Fragment>
+      {([0, 1, 2, 3, 4, 5, 6, 7, 8]).map((c) => <Fragment>
+      <rect class="i-white sn-l" x={44 + c * 19.5 + r * 4} y={168 + r * 20} width="16" height="16" rx="3" />
+      </Fragment>)}
+      </Fragment>)}
       <rect class="i-white sn-l" x="84" y="230" width="90" height="14" rx="4" />
     </g>
     <circle class="touch tc1" cx="92" cy="176" r="10" />
@@ -26,11 +26,11 @@
     <rect class="i-paper" x="262" y="90" width="92" height="160" rx="8" />
     <rect class="i-ink sn" x="292" y="78" width="32" height="6" rx="3" />
     <g class="minikeys-v">
-      {{ for r of [0, 1, 2] }}
-      {{ for c of [0, 1, 2, 3, 4, 5] }}
-      <rect class="i-white sn-l" x="{{ 267 + c * 14 + r * 2 }}" y="{{ 180 + r * 16 }}" width="11" height="12" rx="2" />
-      {{ /for }}
-      {{ /for }}
+      {([0, 1, 2]).map((r) => <Fragment>
+      {([0, 1, 2, 3, 4, 5]).map((c) => <Fragment>
+      <rect class="i-white sn-l" x={267 + c * 14 + r * 2} y={180 + r * 16} width="11" height="12" rx="2" />
+      </Fragment>)}
+      </Fragment>)}
       <rect class="i-white sn-l" x="284" y="230" width="50" height="10" rx="3" />
     </g>
     <circle class="touch tc3" cx="296" cy="202" r="7" />

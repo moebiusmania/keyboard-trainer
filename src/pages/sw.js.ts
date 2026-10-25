@@ -1,22 +1,37 @@
 // Service worker: makes the site installable and playable offline.
 // Generated at build time so the precache lists every published page and file;
-// VERSION is filled in by _config.ts with a hash of the whole site, so it changes
+// VERSION is filled in by astro.config.mjs with a hash of the whole site, so it changes
 // (and installed apps update their offline copy) only when something is deployed.
-export const url = "/sw.js";
+import type { APIRoute } from "astro";
+import { readdirSync } from "node:fs";
+import { published } from "../lib/site.ts";
 
-export default function ({ search }: Lume.Data) {
-  const pages = search.pages()
-    .filter((page) => !page.contentOnly && page.url.endsWith("/"))
-    .map((page) => page.url);
+function publicFiles(dir: string, prefix = ""): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? publicFiles(`${dir}/${entry.name}`, `${prefix}/${entry.name}`)
+      : [`${prefix}/${entry.name}`]
+  );
+}
 
-  const files = search.files()
+// While developing, every start of the server is a new version
+const version = import.meta.env.DEV ? Date.now().toString(16) : "__VERSION__";
+
+export const GET: APIRoute = () => {
+  const pages = published
+    .map((page) => page.url as string)
+    .filter((url) => url.endsWith("/"))
+    .sort();
+
+  const files = publicFiles("public")
     .filter((file) => !file.endsWith(".html") && !file.endsWith(".svg") || file === "/favicon.svg")
-    .filter((file) => file !== url && file !== "/social-preview.png");
+    .filter((file) => file !== "/social-preview.png")
+    .sort();
 
   // Paths relative to the service worker, so they also work in a subfolder
   const precache = [...pages, ...files].map((path) => "." + path);
 
-  return `const VERSION = "__VERSION__";
+  const body = `const VERSION = "${version}";
 const CACHE = "tasto-dopo-tasto-" + VERSION;
 const FONTS = "tasto-dopo-tasto-fonts";
 const PRECACHE = ${JSON.stringify(precache, null, 2)};
@@ -81,4 +96,5 @@ self.addEventListener("fetch", (event) => {
   }
 });
 `;
-}
+  return new Response(body, { headers: { "Content-Type": "text/javascript; charset=utf-8" } });
+};

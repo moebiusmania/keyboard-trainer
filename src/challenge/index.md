@@ -1,5 +1,5 @@
 ---
-layout: layouts/trainer.vto
+layout: trainer
 title: La grande sfida
 url: /sfida/
 description: "Hai già finito l'allenamento? Metti alla prova le tue dita, fai punti e batti i tuoi record!"

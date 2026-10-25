@@ -1,0 +1,60 @@
+---
+import Base from "./Base.astro";
+import Illustration from "../components/Illustration.astro";
+import Mascot from "../components/Mascot.astro";
+import { md, url } from "../lib/site.ts";
+
+const { page } = Astro.props;
+const { big_title, subtitle, bubble, areas, tips_title, tips } = page;
+---
+<Base page={page}>
+<section class="hero">
+  <div class="flying-letters" aria-hidden="true">
+    {"ASDFJKLÒQWERTYÈ".split("").map((l, i) => <Fragment>
+    <span style={`--i: ${i}`}>{l}</span>
+    </Fragment>)}
+  </div>
+
+  <h1 class="keys-title" aria-label={big_title}>
+    {big_title.split(" ").map((word, i) => <Fragment>
+    <span class="title-word" aria-hidden="true">
+      {word.split("").map((letter, j) => <Fragment>
+      <span class="title-key" style={`--i: ${i * 6 + j}`}>{letter}</span>
+      </Fragment>)}
+    </span>
+    </Fragment>)}
+  </h1>
+  <p class="hero-subtitle">{subtitle}</p>
+
+  <div class="hero-mascot">
+    <Mascot className="mascot--large mascot--greet" />
+    <div class="bubble bubble--left" set:html={md(bubble, true)}></div>
+  </div>
+</section>
+
+<ul class="areas" role="list">
+  {areas.map((area, i) => <Fragment>
+  <li class="area" data-color={area.color} style={`--i: ${i}`}>
+    <a class="area-link" href={url(area.url)}>
+      <span class="area-number" aria-hidden="true">{i + 1}</span>
+      <span class="area-icon" aria-hidden="true"><Illustration name={"icon-" + area.name} /></span>
+      <h2 class="area-title" style={`view-transition-name: title-${area.name}`}>{area.title}</h2>
+      <p class="area-text">{area.text}</p>
+      <span class="area-footer">
+        <span class="label">⏱ {area.duration}</span>
+        <span class="area-action">{area.action} <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+  </li>
+  </Fragment>)}
+</ul>
+
+<section class="tips">
+  <h2>{tips_title}</h2>
+  <ol role="list">
+    {tips.map((tip, i) => <Fragment>
+    <li style={`--i: ${i}`}><span class="tip-icon" aria-hidden="true">{tip.icon}</span> {tip.text}</li>
+    </Fragment>)}
+  </ol>
+</section>
+</Base>

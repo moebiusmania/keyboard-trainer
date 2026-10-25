@@ -1,0 +1,21 @@
+---
+// Every published Markdown file of src/ becomes a page at its `url`,
+// drawn by the layout named in its data (`layout: story`, `layout: trainer`...)
+import Home from "../layouts/Home.astro";
+import Story from "../layouts/Story.astro";
+import Trainer from "../layouts/Trainer.astro";
+import Video from "../layouts/Video.astro";
+import { published } from "../lib/site.ts";
+
+export function getStaticPaths() {
+  return published.map((page) => ({
+    params: { path: page.url.replace(/^\/|\/$/g, "") || undefined },
+    props: { page },
+  }));
+}
+
+const layouts = { home: Home, story: Story, trainer: Trainer, video: Video };
+const { page } = Astro.props;
+const Layout = layouts[page.layout as keyof typeof layouts];
+---
+<Layout page={page} />

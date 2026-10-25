@@ -97,4 +97,4 @@ scenes:
 ---
 
 Video sulla tastiera del computer. Le scene sono disegnate in
-`_includes/videos/computer-keyboard.vto`; qui ci sono i testi e i tempi.
+`src/components/videos/ComputerKeyboard.astro`; qui ci sono i testi e i tempi.

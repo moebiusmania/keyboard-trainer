@@ -1,0 +1,27 @@
+---
+// An illustration of src/components/illustrations by name ("pen", "icon-story"...)
+import Computer from "./illustrations/Computer.astro";
+import IconChallenge from "./illustrations/IconChallenge.astro";
+import IconStory from "./illustrations/IconStory.astro";
+import IconTraining from "./illustrations/IconTraining.astro";
+import Keyboard from "./illustrations/Keyboard.astro";
+import Pen from "./illustrations/Pen.astro";
+import Qwerty from "./illustrations/Qwerty.astro";
+import Smartphone from "./illustrations/Smartphone.astro";
+import Typewriter from "./illustrations/Typewriter.astro";
+
+const illustrations = {
+  computer: Computer,
+  "icon-challenge": IconChallenge,
+  "icon-story": IconStory,
+  "icon-training": IconTraining,
+  keyboard: Keyboard,
+  pen: Pen,
+  qwerty: Qwerty,
+  smartphone: Smartphone,
+  typewriter: Typewriter,
+};
+
+const Component = illustrations[Astro.props.name as keyof typeof illustrations];
+---
+<Component />

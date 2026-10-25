@@ -10,8 +10,8 @@ Tutto il progetto, **codice e contenuti**, è distribuito con la licenza
 
 | Parte | Dove si trova |
 | --- | --- |
-| **Codice** | `_config.ts`, `deno.json`, `src/_includes/layouts/`, `src/_includes/partials/`, `src/js/`, `src/styles/` |
-| **Contenuti** | testi, lezioni, livelli e slide (`src/**/*.md`, `src/**/_data.yml`), illustrazioni e mascotte (`src/_includes/illustrations/`, `src/_includes/partials/mascot.vto`, `src/favicon.svg`, `src/social-preview.png`, `docs/`), il README |
+| **Codice** | `astro.config.mjs`, `package.json`, `scripts/`, `src/layouts/`, `src/pages/`, `src/lib/`, `src/components/Mascot.astro`, `public/js/`, `public/styles/` |
+| **Contenuti** | testi, lezioni, livelli e slide (`src/**/*.md`, `src/**/_data.yml`), illustrazioni e mascotte (`src/components/illustrations/`, `src/components/Mascot.astro`, `public/favicon.svg`, `public/social-preview.png`, `docs/`), il README |
 
 ## In breve
 

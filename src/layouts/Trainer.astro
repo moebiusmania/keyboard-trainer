@@ -1,0 +1,48 @@
+---
+import Base from "./Base.astro";
+import Mascot from "../components/Mascot.astro";
+import { json, md, search, ui, url } from "../lib/site.ts";
+
+const { page } = Astro.props;
+const { mode, area, color, title, texts, collection } = page;
+const lessons = search("type=" + collection, "order");
+// The link to the challenge is written by the JS, so the base path has to be added here
+const textsData = texts.badge?.challenge_url
+  ? { ...texts, badge: { ...texts.badge, challenge_url: url(texts.badge.challenge_url) } }
+  : texts;
+---
+<Base page={page} script="/js/trainer/app.js">
+<section class="trainer" data-mode={mode} data-color={color}>
+  <header class="page-header">
+    <h1 style={`view-transition-name: title-${area}`}>{title}</h1>
+    <div class="page-intro" set:html={md(page.content)}></div>
+  </header>
+
+  <p class="keyboard-notice">{ui.keyboard_needed}</p>
+
+  <div id="app" class="app">
+    <noscript><p class="bubble">JavaScript è necessario per giocare.</p></noscript>
+  </div>
+
+  <template id="tpl-mascot"><Mascot className="mascot--stage" /></template>
+  {lessons.map((l) => <Fragment>
+  <template data-intro={l.order} set:html={md(l.content)}></template>
+  </Fragment>)}
+  <script is:inline type="application/json" id="trainer-data" set:html={json({
+    mode,
+    area,
+    texts: textsData,
+    fingers: ui.fingers,
+    lessons: lessons.map((l) => ({
+      order: l.order,
+      title: l.title,
+      emoji: l.emoji,
+      new_keys: l.new_keys,
+      goal: l.goal,
+      stars: l.stars,
+      final: l.final,
+      steps: l.steps,
+    })),
+  })}></script>
+</section>
+</Base>

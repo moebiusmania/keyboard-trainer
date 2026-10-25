@@ -8,11 +8,11 @@
   </g>
   <rect class="i-ink" x="22" y="110" width="296" height="128" rx="18" />
   <g class="rgb-keys">
-    {{ for r of [0, 1, 2, 3] }}
-    {{ for c of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }}
-    <rect class="rgb" style="--c: {{ c + r }}" x="{{ 36 + c * 27 + (r % 2) * 6 }}" y="{{ 124 + r * 24 }}" width="22" height="19" rx="4" />
-    {{ /for }}
-    {{ /for }}
+    {([0, 1, 2, 3]).map((r) => <Fragment>
+    {([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).map((c) => <Fragment>
+    <rect class="rgb" style={`--c: ${c + r}`} x={36 + c * 27 + (r % 2) * 6} y={124 + r * 24} width="22" height="19" rx="4" />
+    </Fragment>)}
+    </Fragment>)}
     <rect class="rgb" style="--c: 6" x="96" y="220" width="148" height="10" rx="4" />
   </g>
   <g class="mouse">

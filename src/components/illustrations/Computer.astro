@@ -14,11 +14,11 @@
   <rect class="i-cream" x="130" y="198" width="140" height="10" rx="4" />
   <path class="i-cream" d="M62 222h276l14 50H48z" />
   <g class="minikeys">
-    {{ for r of [0, 1, 2] }}
-    {{ for c of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }}
-    <rect class="tk" style="--c: {{ c + r * 3 }}" x="{{ 70 + c * 26 + r * 6 - (r == 2 ? 0 : 0) }}" y="{{ 228 + r * 14 }}" width="20" height="10" rx="2" />
-    {{ /for }}
-    {{ /for }}
+    {([0, 1, 2]).map((r) => <Fragment>
+    {([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).map((c) => <Fragment>
+    <rect class="tk" style={`--c: ${c + r * 3}`} x={70 + c * 26 + r * 6 - (r == 2 ? 0 : 0)} y={228 + r * 14} width="20" height="10" rx="2" />
+    </Fragment>)}
+    </Fragment>)}
   </g>
   <g class="floppy" transform="rotate(12 350 70)">
     <rect class="i-blue" x="320" y="40" width="60" height="60" rx="5" />

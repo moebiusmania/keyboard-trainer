@@ -1,5 +1,5 @@
 ---
-layout: layouts/story.vto
+layout: story
 title: C'era una volta la tastiera
 url: /storia/
 description: "Scopri come si scriveva prima dei computer e come è nata la tastiera."

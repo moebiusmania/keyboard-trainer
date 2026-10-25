@@ -103,4 +103,4 @@ scenes:
 ---
 
 Video sulla macchina da scrivere. Le scene sono disegnate in
-`_includes/videos/typewriter.vto`; qui ci sono i testi e i tempi.
+`src/components/videos/Typewriter.astro`; qui ci sono i testi e i tempi.

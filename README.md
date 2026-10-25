@@ -6,7 +6,7 @@
 
 Un allenatore di tastiera in italiano per bambine e bambini di 7–9 anni.
 Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto più simpatico del mondo.
-È un sito statico costruito con [Deno](https://deno.com), [Lume](https://lume.land) e CSS vanilla: funziona nel browser, senza account e senza server.
+È un sito statico costruito con [Bun](https://bun.sh), [Astro](https://astro.build) e CSS vanilla: funziona nel browser, senza account e senza server.
 
 > **Come è nato questo progetto.** Tasto dopo tasto è stato sviluppato con l'aiuto di strumenti di intelligenza artificiale, ma è stato ideato e revisionato da due persone: una che sviluppa software, per la parte tecnica, e una che insegna a scuola, per i contenuti, il linguaggio e il percorso didattico.
 
@@ -52,8 +52,8 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 
 | Parte | Strumento |
 | --- | --- |
-| Runtime e task | [Deno](https://deno.com) 2 |
-| Generatore di siti statici | [Lume](https://lume.land) 3 (template [Vento](https://vento.js.org), `.vto`) |
+| Runtime e task | [Bun](https://bun.sh) 1.4 |
+| Generatore di siti statici | [Astro](https://astro.build) 7 (componenti `.astro`) |
 | Contenuti | Markdown con frontmatter YAML |
 | Stili | CSS vanilla moderno, senza preprocessori né framework |
 | Interattività | JavaScript con moduli ES nativi, senza bundler e senza dipendenze |
@@ -64,22 +64,23 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 
 ## Requisiti
 
-- Per sviluppare: [Deno](https://deno.com) 2.x. Lume viene scaricato da Deno al primo avvio, non c'è niente da installare.
+- Per sviluppare: [Bun](https://bun.sh) 1.4 o più recente. La prima volta si installano le dipendenze con `bun install`.
 - Per giocare: un browser recente (Chrome, Edge, Firefox o Safari aggiornati) e una **tastiera fisica con layout italiano**. Su un dispositivo touch compare un avviso.
 
 ## Comandi
 
 ```sh
-deno task serve     # sito in locale su http://localhost:3000 con ricarica automatica
-deno task dev:host  # come serve, ma raggiungibile da altri dispositivi in rete (http://<ip-della-macchina>:3000)
-deno task build     # genera il sito statico in _site/
-deno task icons     # rigenera le icone PNG dell'app da src/icons/*.svg
+bun install         # installa le dipendenze (la prima volta)
+bun run serve       # sito in locale su http://localhost:3000 con ricarica automatica
+bun run dev:host    # come serve, ma raggiungibile da altri dispositivi in rete (http://<ip-della-macchina>:3000)
+bun run build       # genera il sito statico in _site/
+bun run icons       # rigenera le icone PNG dell'app da src/icons/*.svg
 ```
 
 La cartella `_site/` si può pubblicare così com'è su qualsiasi hosting statico (GitHub Pages, Netlify, un server della scuola...). Prima di pubblicare, indica l'indirizzo vero del sito, anche se è in una sottocartella: serve per i link interni e per le anteprime quando il sito viene condiviso sui social o nelle chat.
 
 ```sh
-deno task build --location https://esempio.it/tastiera/
+SITE_URL=https://esempio.it/tastiera/ bun run build
 ```
 
 Su GitHub Pages ci pensa il workflow `.github/workflows/pages.yml`: a ogni push su `main` genera il sito con l'indirizzo giusto e lo pubblica.
@@ -88,34 +89,37 @@ Su GitHub Pages ci pensa il workflow `.github/workflows/pages.yml`: a ogni push 
 
 ```text
 .
-├── _config.ts            # configurazione di Lume
-├── deno.json             # import e task
+├── astro.config.mjs      # configurazione di Astro (indirizzo del sito, versione del service worker)
+├── package.json          # dipendenze e comandi
 ├── docs/                 # immagini per questo README
 ├── scripts/icons.ts      # disegna le icone PNG dagli SVG
+├── public/               # file copiati così come sono
+│   ├── icons/            # icone PNG dell'app (generate)
+│   ├── manifest.webmanifest # manifest dell'app installabile
+│   ├── js/
+│   │   ├── common.js     # codice di tutte le pagine
+│   │   ├── story.js      # presentazione
+│   │   ├── trainer/      # motore di allenamento e sfida (input, punteggio)
+│   │   └── lib/          # tastiera, mani, suoni, coriandoli, distintivo, salvataggi...
+│   └── styles/           # CSS diviso per livelli (@layer)
 └── src/
     ├── index.md          # home
     ├── story/            # presentazione e slide (pagina /storia/)
     ├── training/         # trainer e lezioni (pagina /allenamento/)
     ├── challenge/        # trainer e livelli (pagina /sfida/)
     ├── texts/            # testi comuni dell'interfaccia
-    ├── icons/            # icone dell'app (SVG di partenza e PNG generati)
-    ├── manifest.webmanifest # manifest dell'app installabile
-    ├── sw.page.ts        # service worker, generato con l'elenco dei file da salvare
-    ├── _includes/
-    │   ├── layouts/      # home, story, trainer, base
-    │   ├── partials/     # mascotte
-    │   └── illustrations/# SVG delle slide e delle icone
-    ├── js/
-    │   ├── common.js     # codice di tutte le pagine
-    │   ├── story.js      # presentazione
-    │   ├── trainer/      # motore di allenamento e sfida (input, punteggio)
-    │   └── lib/          # tastiera, mani, suoni, coriandoli, distintivo, salvataggi...
-    └── styles/           # CSS diviso per livelli (@layer)
+    ├── icons/            # SVG di partenza delle icone dell'app
+    ├── pages/
+    │   ├── [...path].astro # una pagina per ogni file Markdown pubblicato
+    │   └── sw.js.ts      # service worker, generato con l'elenco dei file da salvare
+    ├── layouts/          # home, story, trainer, base
+    ├── components/       # mascotte, SVG delle slide e delle icone
+    └── lib/site.ts       # legge i file Markdown e i _data.yml, Markdown, indirizzi
 ```
 
 ## Dove sono i testi
 
-Tutti i testi stanno in file Markdown con frontmatter YAML dentro `src/`, così chi insegna può modificarli senza toccare il codice. Il codice sta in `_includes/`, `js/` e `styles/`.
+Tutti i testi stanno in file Markdown con frontmatter YAML dentro `src/`, così chi insegna può modificarli senza toccare il codice. Il codice sta in `src/layouts/`, `src/components/`, `public/js/` e `public/styles/`.
 
 Nomi di file, cartelle, chiavi del frontmatter e codice sono in inglese; i testi che si leggono sul sito restano in italiano. Gli indirizzi delle pagine (`/storia/`, `/allenamento/`, `/sfida/`) sono fissati con `url` nel frontmatter dei rispettivi `index.md`.
 
@@ -130,7 +134,7 @@ Nomi di file, cartelle, chiavi del frontmatter e codice sono in inglese; i testi
 | `src/challenge/index.md` | Testi della sfida: punteggi, record, bacheca |
 | `src/challenge/levels/*.md` | Un livello per file |
 
-I file dentro `slides/`, `lessons/`, `levels/` e `texts/` non diventano pagine. Hanno `contentOnly: true` (impostato nei `_data.yml`), quindi i layout li leggono con `search` ma Lume non li pubblica.
+I file dentro `slides/`, `lessons/`, `levels/` e `texts/` non diventano pagine. Hanno `contentOnly: true` (impostato nei `_data.yml`), quindi i layout li leggono con `search` ma non diventano pagine. I valori di un `_data.yml` valgono per tutti i file della sua cartella e delle sottocartelle.
 
 ### Scrivere una lezione o un livello
 

@@ -21,15 +21,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: denoland/setup-deno@v2
+      - uses: oven-sh/setup-bun@v2
         with:
-          deno-version: v2.9.7
+          bun-version: 1.4.3
+
+      - run: bun install --frozen-lockfile
 
       - id: pages
         uses: actions/configure-pages@v6
 
       # base_url includes the subfolder (e.g. https://user.github.io/keyboard-trainer)
-      - run: deno task build --location "${{ steps.pages.outputs.base_url }}/"
+      - run: bun run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
 
       - uses: actions/upload-pages-artifact@v5
         with:

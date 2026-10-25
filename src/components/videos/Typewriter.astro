@@ -1,15 +1,20 @@
-<svg class="illu video-scenes video-typewriter" viewBox="0 0 960 540" role="img" aria-label="{{ title }}">
+---
+import Label from "./Label.astro";
+import Mascot from "../Mascot.astro";
+const { title, labels } = Astro.props;
+---
+<svg class="illu video-scenes video-typewriter" viewBox="0 0 960 540" role="img" aria-label={title}>
   <!-- 1. A jump into the past: an old silent film title card -->
   <g class="v-scene" data-scene="1" data-film data-cues="1.6 clack, 1.9 clack, 2.3 clack, 2.7 clack, 3.4 clack, 3.7 clack, 4.1 clack, 4.5 clack, 4.9 clack, 5.3 ding">
     <rect class="tw-card" x="-10" y="-10" width="980" height="560" />
     <rect class="tw-card-border" x="40" y="34" width="880" height="472" rx="14" />
     <rect class="tw-card-border" x="52" y="46" width="856" height="448" rx="8" />
-    <text class="tw-card-text a-fade" style="--d: 0.3s; --dur: 1s" x="580" y="150" text-anchor="middle" font-size="34" font-style="italic">{{ labels.kicker }}</text>
-    <text class="tw-card-text a-type" style="--d: 1.5s; --dur: 1.6s; --n: {{ labels.title_1.length }}" x="580" y="260" text-anchor="middle" font-size="54">{{ labels.title_1 }}</text>
-    <text class="tw-card-text a-type" style="--d: 3.3s; --dur: 2s; --n: {{ labels.title_2.length }}" x="580" y="330" text-anchor="middle" font-size="54">{{ labels.title_2 }}</text>
+    <text class="tw-card-text a-fade" style="--d: 0.3s; --dur: 1s" x="580" y="150" text-anchor="middle" font-size="34" font-style="italic">{labels.kicker}</text>
+    <text class="tw-card-text a-type" style={`--d: 1.5s; --dur: 1.6s; --n: ${labels.title_1.length}`} x="580" y="260" text-anchor="middle" font-size="54">{labels.title_1}</text>
+    <text class="tw-card-text a-type" style={`--d: 3.3s; --dur: 2s; --n: ${labels.title_2.length}`} x="580" y="330" text-anchor="middle" font-size="54">{labels.title_2}</text>
     <path class="i-yellow a-pop" style="--d: 5.3s" d="M580 380l9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3z" />
     <g class="a-drop" style="--d: 0.2s">
-      {{ include "partials/mascot.vto" { className: "mascot--large mascot--greet", x: 80, y: 190, size: 230 } }}
+      <Mascot {...{ className: "mascot--large mascot--greet", x: 80, y: 190, size: 230 }} />
     </g>
   </g>
 
@@ -30,18 +35,18 @@
       <path class="sn-f v-thin" d="M480 236L436 290M480 236L458 290M480 236V290M480 236L502 290M480 236L524 290" />
       <rect class="i-pink" x="420" y="214" width="120" height="16" rx="4" />
       <g class="v-thin">
-        {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }}<circle class="v-key" cx="{{ 305 + i * 39 }}" cy="330" r="14" />{{ /for }}
-        {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8] }}<circle class="v-key" cx="{{ 325 + i * 39 }}" cy="370" r="14" />{{ /for }}
-        {{ for i of [0, 1, 2, 3, 4, 5, 6, 7] }}<circle class="v-key" cx="{{ 345 + i * 39 }}" cy="410" r="14" />{{ /for }}
+        {([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).map((i) => <Fragment><circle class="v-key" cx={305 + i * 39} cy="330" r="14" /></Fragment>)}
+        {([0, 1, 2, 3, 4, 5, 6, 7, 8]).map((i) => <Fragment><circle class="v-key" cx={325 + i * 39} cy="370" r="14" /></Fragment>)}
+        {([0, 1, 2, 3, 4, 5, 6, 7]).map((i) => <Fragment><circle class="v-key" cx={345 + i * 39} cy="410" r="14" /></Fragment>)}
         <rect class="v-key" x="390" y="436" width="180" height="16" rx="8" />
       </g>
     </g>
-    {{ include "videos/label.vto" { x: 820, y: 390, text: labels.keys, d: 7.6, line: "M772 390L670 375" } }}
-    {{ include "videos/label.vto" { x: 150, y: 300, text: labels.type_bars, d: 8.6, line: "M222 296L440 265" } }}
-    {{ include "videos/label.vto" { x: 820, y: 270, text: labels.ribbon, d: 9.6, line: "M778 268L545 222" } }}
-    {{ include "videos/label.vto" { x: 820, y: 160, text: labels.roller, d: 10.6, line: "M778 165L690 192" } }}
-    {{ include "videos/label.vto" { x: 760, y: 70, text: labels.paper, d: 11.6, line: "M718 74L572 100" } }}
-    {{ include "videos/label.vto" { x: 120, y: 100, text: labels.lever, d: 12.6, line: "M140 120L168 146" } }}
+    <Label {...{ x: 820, y: 390, text: labels.keys, d: 7.6, line: "M772 390L670 375" }} />
+    <Label {...{ x: 150, y: 300, text: labels.type_bars, d: 8.6, line: "M222 296L440 265" }} />
+    <Label {...{ x: 820, y: 270, text: labels.ribbon, d: 9.6, line: "M778 268L545 222" }} />
+    <Label {...{ x: 820, y: 160, text: labels.roller, d: 10.6, line: "M778 165L690 192" }} />
+    <Label {...{ x: 760, y: 70, text: labels.paper, d: 11.6, line: "M718 74L572 100" }} />
+    <Label {...{ x: 120, y: 100, text: labels.lever, d: 12.6, line: "M140 120L168 146" }} />
   </g>
 
   <!-- 3. Inside: key, lever, type bar, ribbon, paper -->
@@ -81,9 +86,9 @@
       <text class="v-label" x="550" y="110" text-anchor="middle">TIC!</text>
     </g></g>
 
-    {{ include "videos/label.vto" { x: 120, y: 470, text: labels.key, d: 0.8 } }}
-    {{ include "videos/label.vto" { x: 300, y: 480, text: labels.lever, d: 1.8 } }}
-    {{ include "videos/label.vto" { x: 300, y: 270, text: labels.type_bar, d: 4.2 } }}
+    <Label {...{ x: 120, y: 470, text: labels.key, d: 0.8 }} />
+    <Label {...{ x: 300, y: 480, text: labels.lever, d: 1.8 }} />
+    <Label {...{ x: 300, y: 270, text: labels.type_bar, d: 4.2 }} />
 
     <!-- Magnifying bubble: the letter on the type bar is mirrored -->
     <g class="a-pop" style="--d: 8.6s">
@@ -94,14 +99,14 @@
       <g class="a-pop" style="--d: 10.4s">
         <path class="sn-f" d="M238 132h34m-10-10l10 10-10 10" />
         <text class="v-title" x="306" y="150" font-size="64" text-anchor="middle">A</text>
-        <text class="v-label" x="230" y="222" text-anchor="middle" font-size="19">{{ labels.stamp }}</text>
+        <text class="v-label" x="230" y="222" text-anchor="middle" font-size="19">{labels.stamp}</text>
       </g>
     </g>
 
     <!-- The paper seen from the front -->
     <g class="a-pop" style="--d: 13.6s">
       <rect class="i-white" x="760" y="40" width="160" height="200" rx="3" />
-      <text class="v-label" x="840" y="276" text-anchor="middle">{{ labels.paper }}</text>
+      <text class="v-label" x="840" y="276" text-anchor="middle">{labels.paper}</text>
       <text class="v-mono a-show" style="--d: 14.97s" x="840" y="170" font-size="90" text-anchor="middle">A</text>
     </g>
   </g>
@@ -115,9 +120,9 @@
         <rect class="i-ink" x="120" y="262" width="720" height="50" rx="25" />
         <circle class="i-gray" cx="110" cy="287" r="30" />
         <circle class="i-gray" cx="850" cy="287" r="30" />
-        {{ for i, letter of labels.word.split("") }}
-        <text class="v-mono a-show" style="--d: {{ 5.3 + i }}s" x="{{ 480 + i * 36 }}" y="238" font-size="44" text-anchor="middle">{{ letter }}</text>
-        {{ /for }}
+        {(labels.word.split("")).map((letter, i) => <Fragment>
+        <text class="v-mono a-show" style={`--d: ${5.3 + i}s`} x={480 + i * 36} y="238" font-size="44" text-anchor="middle">{letter}</text>
+        </Fragment>)}
       </g>
     </g>
     <rect class="i-dark-green" x="450" y="318" width="60" height="24" rx="8" />
@@ -126,14 +131,14 @@
     <g class="a-pop" style="--d: 1.5s"><g class="a-float" style="--d: 1.5s">
       <path class="i-yellow" d="M250 120h-80v-26l-50 46 50 46v-26h80z" />
     </g></g>
-    {{ for i, letter of labels.word.split("") }}
-    <g class="a-press" style="--d: {{ 5.15 + i }}s; --y: 8px">
-      <circle class="v-key" cx="{{ 345 + i * 90 }}" cy="420" r="32" />
-      <text class="v-key-text" x="{{ 345 + i * 90 }}" y="430" text-anchor="middle">{{ letter }}</text>
+    {(labels.word.split("")).map((letter, i) => <Fragment>
+    <g class="a-press" style={`--d: ${5.15 + i}s; --y: 8px`}>
+      <circle class="v-key" cx={345 + i * 90} cy="420" r="32" />
+      <text class="v-key-text" x={345 + i * 90} y="430" text-anchor="middle">{letter}</text>
     </g>
-    {{ /for }}
+    </Fragment>)}
     <rect class="v-key a-press" style="--d: 12.4s; --y: 8px" x="330" y="476" width="300" height="30" rx="15" />
-    {{ include "videos/label.vto" { x: 760, y: 491, text: labels.space, d: 11.4, line: "M710 491L640 491" } }}
+    <Label {...{ x: 760, y: 491, text: labels.space, d: 11.4, line: "M710 491L640 491" }} />
   </g>
 
   <!-- 5. DING! The bell, the lever and the new line -->
@@ -143,7 +148,7 @@
       <g class="a-move" style="--d: 6.3s; --dur: 1s; --x: 160px; --ease: cubic-bezier(0.5, 0, 0.3, 1.2)">
         <g class="a-move" style="--d: 7.5s; --dur: 500ms; --y: -44px">
           <rect class="i-white" x="340" y="30" width="320" height="300" rx="3" />
-          <text class="v-mono" x="{{ 640 - labels.line.length * 18 }}" y="238">{{ labels.line }}</text>
+          <text class="v-mono" x={640 - labels.line.length * 18} y="238">{labels.line}</text>
         </g>
         <rect class="i-ink" x="280" y="262" width="420" height="50" rx="25" />
         <g transform="translate(270 287)">
@@ -170,8 +175,8 @@
     </g></g>
     <g class="a-pop" style="--d: 12.5s">
       <path class="v-key" d="M760 350h130v130h-90v-60h-40z" />
-      <text class="v-label" x="845" y="400" text-anchor="middle">{{ labels.enter }} ↵</text>
-      {{ include "videos/label.vto" { x: 820, y: 510, text: labels.new_line, d: 13.3 } }}
+      <text class="v-label" x="845" y="400" text-anchor="middle">{labels.enter} ↵</text>
+      <Label {...{ x: 820, y: 510, text: labels.new_line, d: 13.3 }} />
     </g>
   </g>
 
@@ -205,36 +210,36 @@
         </g>
       </g>
     </g>
-    {{ include "partials/mascot.vto" { className: "mascot--large", x: 780, y: 330, size: 150, mood: "oh" } }}
-    {{ for i, letter of ["Q", "W", "E", "R", "T", "Y"] }}
-    <g class="a-pop" style="--d: {{ 10.4 + i * 0.2 }}s">
-      <rect class="v-key" x="{{ 175 + i * 105 }}" y="190" width="90" height="90" rx="16" />
-      <text class="v-title" x="{{ 220 + i * 105 }}" y="252" text-anchor="middle">{{ letter }}</text>
+    <Mascot {...{ className: "mascot--large", x: 780, y: 330, size: 150, mood: "oh" }} />
+    {(["Q", "W", "E", "R", "T", "Y"]).map((letter, i) => <Fragment>
+    <g class="a-pop" style={`--d: ${10.4 + i * 0.2}s`}>
+      <rect class="v-key" x={175 + i * 105} y="190" width="90" height="90" rx="16" />
+      <text class="v-title" x={220 + i * 105} y="252" text-anchor="middle">{letter}</text>
     </g>
-    {{ /for }}
+    </Fragment>)}
   </g>
 
   <!-- 7. No delete key: correction fluid -->
   <g class="v-scene" data-scene="7" data-cues="1.5 error, 5.4 pop, 7.2 clack, 8 word">
     <rect class="i-white" x="220" y="60" width="520" height="380" rx="3" />
-    <text class="v-mono" x="300" y="252" font-size="64">{{ labels.wrong_word }}</text>
+    <text class="v-mono" x="300" y="252" font-size="64">{labels.wrong_word}</text>
     <g class="a-pop" style="--d: 1.5s"><g class="a-out" style="--d: 4.8s">
       <ellipse class="sn-f" style="stroke: var(--red); stroke-width: 6" cx="511" cy="232" rx="36" ry="46" />
     </g></g>
     <ellipse class="i-white a-pop" style="--d: 5.4s; stroke: var(--gray); stroke-width: 2" cx="511" cy="232" rx="26" ry="34" />
-    <text class="v-mono a-show" style="--d: 7.2s" x="492" y="252" font-size="64">{{ labels.right_letter }}</text>
+    <text class="v-mono a-show" style="--d: 7.2s" x="492" y="252" font-size="64">{labels.right_letter}</text>
     <path class="a-pop sn-f" style="--d: 8s; stroke: var(--dark-green); stroke-width: 10" d="M560 330l30 30 60-70" />
     <g class="tw-bottle" style="--d: 4.4s">
       <path class="v-thick" style="stroke-width: 6" d="M520 240l40-40" />
       <rect class="i-white" x="550" y="110" width="80" height="110" rx="14" />
       <rect class="i-lightblue" x="550" y="140" width="80" height="44" />
       <rect class="i-ink" x="565" y="90" width="50" height="26" rx="6" />
-      <text class="v-label" x="590" y="170" text-anchor="middle" font-size="13">{{ labels.correction }}</text>
+      <text class="v-label" x="590" y="170" text-anchor="middle" font-size="13">{labels.correction}</text>
     </g>
     <g class="a-pop" style="--d: 0.4s"><g class="a-float">
       <text class="v-title" x="820" y="150" text-anchor="middle" font-size="110">?</text>
     </g></g>
-    {{ include "partials/mascot.vto" { className: "mascot--large", x: 40, y: 330, size: 150 } }}
+    <Mascot {...{ className: "mascot--large", x: 40, y: 330, size: 150 }} />
   </g>
 
   <!-- 8. Grandmother and grandchild -->
@@ -250,29 +255,29 @@
         <path class="sn-f" d="M245 330q25 18 50 0" />
         <text class="v-key-text a-pop" style="--d: 4.5s" x="270" y="378" text-anchor="middle" font-size="22">QWERTY</text>
       </g>
-      {{ include "videos/label.vto" { x: 270, y: 450, text: labels.grandma, d: 1 } }}
+      <Label {...{ x: 270, y: 450, text: labels.grandma, d: 1 }} />
       <g class="a-drop" style="--d: 0.6s">
         <rect class="i-lightblue" x="540" y="210" width="300" height="190" rx="20" />
         <circle class="i-ink sn" cx="650" cy="250" r="8" /><circle class="i-ink sn" cx="730" cy="250" r="8" />
         <path class="sn-f" d="M665 272q25 18 50 0" />
         <g class="v-thin">
-          {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }}<rect class="v-key" x="{{ 556 + i * 27 }}" y="298" width="22" height="22" rx="4" />{{ /for }}
-          {{ for i of [0, 1, 2, 3, 4, 5, 6, 7, 8] }}<rect class="v-key" x="{{ 566 + i * 27 }}" y="326" width="22" height="22" rx="4" />{{ /for }}
+          {([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).map((i) => <Fragment><rect class="v-key" x={556 + i * 27} y="298" width="22" height="22" rx="4" /></Fragment>)}
+          {([0, 1, 2, 3, 4, 5, 6, 7, 8]).map((i) => <Fragment><rect class="v-key" x={566 + i * 27} y="326" width="22" height="22" rx="4" /></Fragment>)}
           <rect class="v-key" x="610" y="356" width="160" height="22" rx="6" />
         </g>
         <text class="v-key-text a-pop" style="--d: 4.5s" x="690" y="196" text-anchor="middle" font-size="22">QWERTY</text>
       </g>
-      {{ include "videos/label.vto" { x: 690, y: 450, text: labels.grandchild, d: 1.4 } }}
+      <Label {...{ x: 690, y: 450, text: labels.grandchild, d: 1.4 }} />
       <g class="a-pop" style="--d: 1.5s"><g class="a-pulse">
         <path class="i-pink" d="M480 310c-40-28-50-60-26-74 14-8 26 0 26 12 0-12 12-20 26-12 24 14 14 46-26 74z" />
       </g></g>
     </g>
     <g class="a-pop" style="--d: 7.2s">
       <rect class="i-yellow" x="300" y="70" width="360" height="90" rx="45" />
-      <text class="v-title" x="480" y="132" text-anchor="middle">{{ labels.your_turn }}</text>
+      <text class="v-title" x="480" y="132" text-anchor="middle">{labels.your_turn}</text>
     </g>
     <g class="a-drop" style="--d: 7.4s"><g class="a-float" style="--d: 7.4s">
-      {{ include "partials/mascot.vto" { className: "mascot--large mascot--greet", x: 380, y: 190, size: 200 } }}
+      <Mascot {...{ className: "mascot--large mascot--greet", x: 380, y: 190, size: 200 }} />
     </g></g>
   </g>
 </svg>

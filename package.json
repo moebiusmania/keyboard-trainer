@@ -1,0 +1,22 @@
+{
+  "name": "tasto-dopo-tasto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "bun --bun astro dev",
+    "dev:host": "bun --bun astro dev --host",
+    "build": "bun --bun astro build",
+    "preview": "bun --bun astro preview",
+    "icons": "bun scripts/icons.ts"
+  },
+  "dependencies": {
+    "astro": "^7.4.2",
+    "js-yaml": "^5.5.0",
+    "markdown-it": "14.1.1",
+    "markdown-it-attrs": "4.5.0",
+    "markdown-it-deflist": "3.0.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-wasm": "2.6.2"
+  }
+}
