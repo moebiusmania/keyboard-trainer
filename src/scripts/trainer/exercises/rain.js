@@ -1,8 +1,8 @@
-import { element, esc } from "../../lib/text.js";
+import { element, esc, pause } from "../../lib/text.js";
 import { play } from "../../lib/sounds.js";
 import { gameClock } from "../clock.js";
 import { listenKeys } from "../input.js";
-import { countdown, formatTime } from "./countdown.js";
+import { countdown, END_PAUSE, formatTime } from "./countdown.js";
 
 /** Game: words fall from the sky, type them before they hit the ground. */
 export async function rain(step, ctx) {
@@ -66,14 +66,16 @@ export async function rain(step, ctx) {
       else ctx.keyboard.clear();
     }
 
-    function finish(reason) {
+    async function finish(reason) {
       if (finished) return;
       finished = true;
-      stop();
+      const time = clock();
       ctx.keyboard.clear();
       ctx.react(reason, "oh");
       drops.forEach((d) => d.el.classList.add("gone"));
-      end({ correct, errors, time: clock(), words: wordsDone });
+      await pause(END_PAUSE, ctx.signal);
+      stop();
+      end({ correct, errors, time, words: wordsDone });
     }
 
     ctx.signal.addEventListener("abort", () => {

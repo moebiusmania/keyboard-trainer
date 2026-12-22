@@ -7,6 +7,7 @@
     "serve": "bun --bun astro dev",
     "build": "bun --bun astro build",
     "preview": "bun --bun astro preview",
+    "test": "bun test",
     "icons": "bun scripts/icons.ts"
   },
   "dependencies": {

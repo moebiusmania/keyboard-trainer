@@ -1,7 +1,8 @@
+import { pause } from "../../lib/text.js";
 import { play } from "../../lib/sounds.js";
 import { gameClock } from "../clock.js";
 import { listenKeys } from "../input.js";
-import { countdown, formatTime } from "./countdown.js";
+import { countdown, END_PAUSE, formatTime } from "./countdown.js";
 import { textToCells } from "./type.js";
 
 /** Against the clock: as many words as possible before the stopwatch runs out. */
@@ -54,12 +55,13 @@ export async function stopwatch(step, ctx) {
     let wordsDone = 0;
     let finished = false;
 
-    const finish = () => {
+    const finish = async () => {
       if (finished) return;
       finished = true;
-      stop();
       ctx.keyboard.clear();
       ctx.react(ctx.texts.time_up, "oh");
+      await pause(END_PAUSE, ctx.signal);
+      stop();
       end({ correct, errors, time: duration * 1000, words: wordsDone });
     };
     ctx.signal.addEventListener("abort", () => {
@@ -67,10 +69,13 @@ export async function stopwatch(step, ctx) {
       end({ correct, errors, time: 0 });
     }, { once: true });
 
+    let shown;
     const clock = () => {
       if (finished) return;
       const left = duration - elapsed() / 1000;
-      ctx.hud.set("time", formatTime(left), left <= 10 ? "down" : null);
+      const text = formatTime(left);
+      if (text !== shown) ctx.hud.set("time", text, left <= 10 ? "down" : null);
+      shown = text;
       if (left <= 0) finish();
       else setTimeout(clock, 250);
     };

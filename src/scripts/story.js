@@ -6,15 +6,17 @@ const dots = [...document.querySelectorAll(".timeline [data-slide]")];
 const timeline = document.querySelector(".timeline");
 const back = document.querySelector(".arrow--back");
 const forward = document.querySelector(".arrow--forward");
+const announcement = document.querySelector(".slide-announcement");
 const visited = new Set();
 let current = 0;
 
 function show(index, direction) {
   index = Math.max(0, Math.min(slides.length - 1, index));
   if (index === current && direction) return;
+  // Right away and not inside the transition: two quick presses move two slides
+  current = index;
   const update = () => {
     slides.forEach((s, i) => (s.hidden = i !== index));
-    current = index;
     visited.add(index);
     dots.forEach((d, i) => {
       d.toggleAttribute("aria-current", i === index);
@@ -30,6 +32,7 @@ function show(index, direction) {
   history.replaceState(null, "", `#${index + 1}`);
   play("page");
   transition(update, direction);
+  announcement.textContent = `${slides[index].getAttribute("aria-label")}: ${slides[index].querySelector("h2").textContent}`;
 }
 
 const go = (step) => show(current + step, step > 0 ? "forward" : "back");
@@ -56,8 +59,10 @@ document.addEventListener("keydown", (e) => {
     press(back);
     go(-1);
   } else if (e.key === "Home") {
+    e.preventDefault();
     show(0, "back");
   } else if (e.key === "End") {
+    e.preventDefault();
     show(slides.length - 1, "forward");
   }
 });
@@ -74,6 +79,8 @@ carousel.addEventListener("pointerup", (e) => {
   startX = null;
   if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
 });
+
+carousel.addEventListener("pointercancel", () => (startX = null));
 
 const fromAddress = Number(location.hash.match(/^#(\d+)$/)?.[1] ?? 1) - 1;
 show(fromAddress);

@@ -10,6 +10,7 @@ export function transition(update, direction = "forward") {
   const root = document.documentElement;
   root.dataset.direction = direction;
   const t = document.startViewTransition(update);
+  t.ready.catch(() => {}); // rejected when another transition starts: the update is done anyway
   return t.finished.catch(() => {}).finally(() => {
     if (root.dataset.direction === direction) delete root.dataset.direction;
   });

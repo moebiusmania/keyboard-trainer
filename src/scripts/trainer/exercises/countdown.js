@@ -2,6 +2,9 @@ import { esc, inline, pause } from "../../lib/text.js";
 import { play } from "../../lib/sounds.js";
 import { waitContinue } from "../input.js";
 
+/** Time to read "Time's up!" before the next screen; the keys still being typed are ignored */
+export const END_PAUSE = 1300;
+
 /** "Ready?" screen followed by the 3, 2, 1, Go! countdown */
 export async function countdown(ctx, message) {
   ctx.say(inline(message));

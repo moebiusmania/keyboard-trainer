@@ -6,8 +6,8 @@ export function confetti({ count = 140, duration = 3200 } = {}) {
 
   const canvas = document.createElement("canvas");
   canvas.className = "confetti";
-  // If a modal dialog is open, the confetti go on top of it
-  (document.querySelector("dialog[open]") ?? document.body).append(canvas);
+  // If there is a modal dialog or something in fullscreen, the confetti go on top of it
+  (document.querySelector("dialog[open]") ?? document.fullscreenElement ?? document.body).append(canvas);
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const style = getComputedStyle(document.documentElement);

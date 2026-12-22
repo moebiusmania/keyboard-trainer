@@ -42,6 +42,9 @@ function installApp() {
 }
 
 if ("serviceWorker" in navigator) {
-  if (document.readyState === "complete") installApp();
+  if (import.meta.env.DEV) {
+    // Not while developing: it would stay on localhost, also for other projects
+    navigator.serviceWorker.getRegistration().then((registration) => registration?.unregister());
+  } else if (document.readyState === "complete") installApp();
   else addEventListener("load", installApp, { once: true });
 }

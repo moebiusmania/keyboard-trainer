@@ -61,7 +61,7 @@ a {
 }
 
 :focus-visible {
-  outline: 4px solid var(--blue);
+  outline: 4px solid var(--ink);
   outline-offset: 3px;
   border-radius: var(--radius-small);
 }

@@ -74,6 +74,7 @@ bun install         # installa le dipendenze (la prima volta)
 bun run dev         # sito su http://localhost:3000 con ricarica automatica, raggiungibile anche da altri dispositivi in rete (http://<ip-della-macchina>:3000)
 bun run serve       # come dev
 bun run build       # genera il sito statico in _site/
+bun run test        # controlla il codice con i test automatici (cartella tests/)
 bun run icons       # rigenera le icone PNG dell'app da src/icons/*.svg
 ```
 
@@ -91,6 +92,7 @@ Su GitHub Pages ci pensa il workflow `.github/workflows/pages.yml`: a ogni push 
 .
 ├── astro.config.mjs      # configurazione di Astro (indirizzo del sito, versione e file del service worker)
 ├── package.json          # dipendenze e comandi
+├── tests/                # test automatici
 ├── docs/                 # immagini per questo README
 ├── scripts/icons.ts      # disegna le icone PNG dagli SVG
 ├── public/               # file copiati così come sono
@@ -116,6 +118,7 @@ Su GitHub Pages ci pensa il workflow `.github/workflows/pages.yml`: a ogni push 
     │   └── sw.js.ts      # service worker: app installabile e copia per l'uso offline
     ├── layouts/          # home, story, trainer, base
     ├── components/       # mascotte, SVG delle slide e delle icone
+    ├── lib/check.ts      # controlla gli esercizi di lezioni e livelli
     └── lib/site.ts       # legge i file Markdown e i _data.yml, Markdown, indirizzi
 ```
 
@@ -149,7 +152,7 @@ order: 3             # posizione sulla mappa
 emoji: "🏡"
 new_keys: K L Ò      # mostrati come tasti sulla mappa
 goal: Frase breve per la mappa
-stars: [400, 1000, 1800]  # solo sfida, facoltativo: punti per 1, 2 e 3 stelle
+stars: [400, 1000, 1800]  # solo sfida, facoltativo: punti per le stelle (vedi sotto)
 steps:
   - type: talk         # Tastino spiega; si continua con SPAZIO/INVIO
     text: "Testo con **grassetto**"
@@ -168,7 +171,9 @@ steps:
 Il testo qui sotto è la presentazione iniziale di Tastino.
 ```
 
-Nella sfida, se un livello non ha `stars`, le soglie si calcolano da sole in base al punteggio perfetto possibile.
+Chi finisce un livello vince sempre almeno una stella: di `stars` contano il secondo e il terzo numero, cioè i punti per 2 e per 3 stelle. Nella sfida, se un livello non ha `stars`, le soglie si calcolano da sole in base al punteggio perfetto possibile.
+
+Se in un esercizio manca qualcosa (per esempio il `text`), o c'è un carattere che non si può scrivere con la tastiera italiana (come l'apostrofo tipografico ’), la generazione del sito si ferma e spiega in quale file è l'errore.
 
 ## Scelte tecniche
 

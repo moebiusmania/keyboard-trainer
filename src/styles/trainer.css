@@ -844,6 +844,10 @@ html[data-direction="back"]::view-transition-new(screen) {
     z-index: 2;
     background: var(--yellow);
     scale: 1.12;
+
+    & .done {
+      color: color-mix(in oklch, var(--dark-green), var(--ink) 50%);
+    }
   }
 
   &.caught {

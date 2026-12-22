@@ -1,11 +1,13 @@
 ---
 import Base from "./Base.astro";
 import Mascot from "../components/Mascot.astro";
+import { checkSteps } from "../lib/check.ts";
 import { json, md, search, ui, url } from "../lib/site.ts";
 
 const { page } = Astro.props;
 const { mode, area, color, title, texts, collection } = page;
 const lessons = search("type=" + collection, "order");
+lessons.forEach(checkSteps);
 // The link to the challenge is written by the JS, so the base path has to be added here
 const textsData = texts.badge?.challenge_url
   ? { ...texts, badge: { ...texts.badge, challenge_url: url(texts.badge.challenge_url) } }
