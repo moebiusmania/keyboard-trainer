@@ -179,7 +179,7 @@ Nella sfida, se un livello non ha `stars`, le soglie si calcolano da sole in bas
 
 ## Privacy
 
-Progressi, nome e record restano nel browser (`localStorage`). Non c'è nessun server, nessun account, nessun tracciamento: nessun dato lascia il computer. Se il browser blocca il salvataggio (per esempio in navigazione privata) il gioco funziona lo stesso, ma i progressi durano solo per quella visita.
+Progressi, nome e record restano nel browser (`localStorage`). Non c'è nessun server, nessun account, nessun tracciamento: nessun dato lascia il computer. Se il browser blocca il salvataggio (per esempio in navigazione privata) il gioco funziona lo stesso, ma i progressi durano solo finché non si chiude o si cambia pagina.
 
 ## Licenza
 
