@@ -32,8 +32,11 @@ export const GET: APIRoute = () => {
   const precache = [...pages, ...files].map((path) => "." + path);
 
   const body = `const VERSION = "${version}";
-const CACHE = "tasto-dopo-tasto-" + VERSION;
-const FONTS = "tasto-dopo-tasto-fonts";
+// The caches are shared by every site on the same domain (e.g. all the projects on
+// user.github.io): only the ones starting with this prefix belong to this app
+const PREFIX = "tasto-dopo-tasto-";
+const CACHE = PREFIX + VERSION;
+const FONTS = PREFIX + "fonts";
 const PRECACHE = ${JSON.stringify(precache, null, 2)};
 
 self.addEventListener("install", (event) => {
@@ -50,7 +53,7 @@ self.addEventListener("activate", (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key !== CACHE && key !== FONTS)
+          .filter((key) => key.startsWith(PREFIX) && key !== CACHE && key !== FONTS)
           .map((key) => caches.delete(key)),
       ))
       .then(() => self.clients.claim()),
@@ -89,8 +92,10 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request, { ignoreSearch: true })
-            .then((cached) => cached || (request.mode === "navigate" ? caches.match("./") : Response.error()))
+          caches.open(CACHE).then((cache) =>
+            cache.match(request, { ignoreSearch: true })
+              .then((cached) => cached || (request.mode === "navigate" ? cache.match("./") : Response.error()))
+          )
         ),
     );
   }
