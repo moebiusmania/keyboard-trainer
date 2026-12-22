@@ -70,9 +70,10 @@ a {
   display: none !important;
 }
 
-/* The videos are exempt: they only move when started, and they can be paused */
+/* The videos are exempt: they only move when started, and they can be paused.
+   So is the flight of the balloons: it is the game itself, and its end means "flown away" */
 @media (prefers-reduced-motion: reduce) {
-  :not(.video-scenes, .video-scenes *),
+  :not(.video-scenes, .video-scenes *, .balloon:not(.popped)),
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
