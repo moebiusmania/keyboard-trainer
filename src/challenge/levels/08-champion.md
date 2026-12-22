@@ -13,5 +13,5 @@ steps:
     words: [tastiera, computer, schermo, farfalla, elefante, coccodrillo, ciliegia, arcobaleno, astronave, dinosauro, pinguino, cioccolato, girasole, tartaruga, montagna, pomodoro, bicicletta, fantasma, pirata, tesoro, drago, castello, spazio, pianeta, stella, cometa, razzo, robot]
 ---
 
-L'ultimo livello: parole lunghe che cadono **velocissime**.
+Parole lunghe che cadono **velocissime**.
 Solo i veri campioni arrivano a tre stelle! 👑
