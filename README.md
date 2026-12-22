@@ -52,7 +52,7 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 
 | Parte | Strumento |
 | --- | --- |
-| Runtime e task | [Bun](https://bun.sh) 1.4 |
+| Runtime e task | [Bun](https://bun.sh) 1.5 |
 | Generatore di siti statici | [Astro](https://astro.build) 7 (componenti `.astro`) |
 | Contenuti | Markdown con frontmatter YAML |
 | Stili | CSS vanilla moderno, senza preprocessori né framework |
@@ -64,7 +64,7 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 
 ## Requisiti
 
-- Per sviluppare: [Bun](https://bun.sh) 1.4 o più recente. La prima volta si installano le dipendenze con `bun install`.
+- Per sviluppare: [Bun](https://bun.sh) 1.5 o più recente. La prima volta si installano le dipendenze con `bun install`.
 - Per giocare: un browser recente (Chrome, Edge, Firefox o Safari aggiornati) e una **tastiera fisica con layout italiano**. Su un dispositivo touch compare un avviso.
 
 ## Comandi
