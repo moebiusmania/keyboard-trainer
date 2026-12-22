@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun --bun astro dev",
+    "dev:lan": "bun --bun astro dev --host",
     "serve": "bun --bun astro dev",
     "build": "bun --bun astro build",
     "preview": "bun --bun astro preview",

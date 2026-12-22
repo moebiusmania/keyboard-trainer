@@ -59,8 +59,8 @@ export default defineConfig({
   outDir: "./_site",
   compressHTML: false,
   devToolbar: { enabled: false },
-  // Reachable from other devices on the network (http://<ip-of-the-machine>:3000)
-  server: { port: 3000, host: true },
+  // Only from this computer; `bun run dev:lan` also opens it to the other devices on the network
+  server: { port: 3000 },
   // Every script and font stays in a file of its own, cached with a name that changes with its content
   // The CSS is not minified: the minifier moves animation-timeline into the animation
   // shorthand, which browsers do not accept, and the scroll animations of the home break

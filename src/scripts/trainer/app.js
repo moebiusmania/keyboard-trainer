@@ -34,8 +34,18 @@ function newScreen() {
   return screenController;
 }
 
-const progress = () => load(progressKey, {});
-const playerName = () => load("name", "");
+/** The saved results; what is not a valid result (edited by hand, damaged) is ignored */
+function progress() {
+  const results = {};
+  for (const [order, result] of Object.entries(load(progressKey, {}) ?? {})) {
+    const stars = Number(result?.stars);
+    const points = Number(result?.points ?? 0);
+    if (stars >= 1 && stars <= 3 && points >= 0) results[order] = { stars: Math.round(stars), points };
+  }
+  return results;
+}
+
+const playerName = () => String(load("name", "") ?? "").slice(0, 18);
 const introOf = (lesson) => document.querySelector(`template[data-intro="${lesson.order}"]`)?.innerHTML ?? "";
 // The challenge levels are all open from the start; the training lessons open one after the other
 const unlocked = (lesson, p = progress()) =>
@@ -531,7 +541,7 @@ async function openBadge() {
   const b = texts.badge;
   let saved = load("badge");
   // The badge is won once: doing the last lesson again keeps its animal and date
-  if (!saved) {
+  if (!Number.isInteger(saved?.animal) || saved.animal < 0) {
     saved = {
       animal: Math.floor(Math.random() * b.animals.length),
       date: new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }),

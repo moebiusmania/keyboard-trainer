@@ -71,7 +71,8 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 
 ```sh
 bun install         # installa le dipendenze (la prima volta)
-bun run dev         # sito su http://localhost:3000 con ricarica automatica, raggiungibile anche da altri dispositivi in rete (http://<ip-della-macchina>:3000)
+bun run dev         # sito su http://localhost:3000 con ricarica automatica
+bun run dev:lan     # come dev, ma raggiungibile anche da altri dispositivi in rete (http://<ip-della-macchina>:3000)
 bun run serve       # come dev
 bun run build       # genera il sito statico in _site/
 bun run test        # controlla il codice con i test automatici (cartella tests/)
@@ -182,6 +183,7 @@ Se in un esercizio manca qualcosa (per esempio il `text`), o c'è un carattere c
 - **SVG** per illustrazioni, mascotte e manine. **Canvas** per coriandoli e distintivo. **Web Audio** per i suoni, sintetizzati, senza file audio.
 - **Font** serviti dal sito stesso, senza chiamare altri server: Fredoka per i titoli e l'interfaccia, Andika (pensato per chi impara a leggere) per le lettere da scrivere. Hanno la licenza SIL Open Font License (testi in `src/fonts/`).
 - **App installabile (PWA)**: con il manifest e il service worker il sito si può aggiungere alla schermata Home o installare dal browser, e funziona anche senza connessione. Le pagine arrivano prima dalla rete (così gli aggiornamenti si vedono subito) e, senza connessione o se la rete ci mette più di 3 secondi, dalla copia salvata; stili, script e font, che non cambiano mai, direttamente dalla copia. La versione del service worker è un hash di tutto il sito: quando si pubblica una modifica, l'app installata se ne accorge (all'avvio, quando torna in primo piano o online, e ogni ora), scarica in background la nuova copia per l'uso offline e la usa dalla pagina successiva.
+- **Sicurezza**: una Content Security Policy permette di caricare solo file del sito stesso.
 - **Contenuti separati dal codice**: lezioni, livelli e slide sono file Markdown, quindi si aggiungono o si correggono senza programmare.
 
 ## Privacy
