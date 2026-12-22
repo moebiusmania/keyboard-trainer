@@ -316,7 +316,7 @@ async function runLesson(lesson) {
     app.innerHTML = `
       <div class="screen screen-lesson">
         <div class="lesson-bar">
-          <button type="button" class="button button--small" data-exit>← ${esc(texts.exit)}</button>
+          <button type="button" class="button button--small" data-exit aria-keyshortcuts="Escape">← ${esc(texts.exit)}</button>
           <p class="lesson-name"><span aria-hidden="true">${lesson.emoji}</span> ${esc(texts.lesson)} ${lesson.order}: ${esc(lesson.title)}</p>
           <div class="progress" role="progressbar" aria-label="${esc(texts.step)}" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="0">
             <span class="progress-fill"></span>
@@ -383,10 +383,14 @@ async function runLesson(lesson) {
   if (challenge) ctx.score = new Score(ctx.hud);
   controller.signal.addEventListener("abort", () => clearTimeout(reactionTimer));
 
-  screen.querySelector("[data-exit]").addEventListener("click", () => {
+  const exit = () => {
     play("page");
     showMap();
-  });
+  };
+  screen.querySelector("[data-exit]").addEventListener("click", exit);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !e.isComposing && !e.repeat) exit();
+  }, { signal: controller.signal });
 
   const updateProgress = (n) => {
     progressBar.style.setProperty("--progress", n / Math.max(1, steps.length));
