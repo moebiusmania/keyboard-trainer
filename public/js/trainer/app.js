@@ -25,6 +25,15 @@ const app = document.getElementById("app");
 const mascotHtml = document.getElementById("tpl-mascot").innerHTML;
 const progressKey = `${data.area}:progress`;
 
+// Aborted when the screen changes: stops the lesson, its keys and its timers
+let screenController = new AbortController();
+
+function newScreen() {
+  screenController.abort();
+  screenController = new AbortController();
+  return screenController;
+}
+
 const progress = () => load(progressKey, {});
 const playerName = () => load("name", "");
 const introOf = (lesson) => document.querySelector(`template[data-intro="${lesson.order}"]`)?.innerHTML ?? "";
@@ -147,6 +156,7 @@ function refreshPlayer() {
 }
 
 function showMap(direction = "back") {
+  newScreen();
   const p = progress();
   const next = lessons.find((l) => !p[l.order] && unlocked(l, p));
   const badge = !challenge && load("badge");
@@ -252,7 +262,7 @@ app.addEventListener("click", (e) => {
       app.querySelector("#player-name")?.focus();
       break;
     case "badge":
-      openBadge(false);
+      openBadge();
       break;
     case "export":
       play("pop");
@@ -298,7 +308,7 @@ function createHud(element) {
 }
 
 async function runLesson(lesson) {
-  const controller = new AbortController();
+  const controller = newScreen();
   const index = lessons.indexOf(lesson);
   const steps = lesson.steps ?? [];
 
@@ -327,6 +337,7 @@ async function runLesson(lesson) {
         </div>
       </div>`;
   }, "forward");
+  if (controller.signal.aborted) return;
 
   const screen = app.querySelector(".screen-lesson");
   const mascot = screen.querySelector(".mascot");
@@ -373,7 +384,6 @@ async function runLesson(lesson) {
   controller.signal.addEventListener("abort", () => clearTimeout(reactionTimer));
 
   screen.querySelector("[data-exit]").addEventListener("click", () => {
-    controller.abort();
     play("page");
     showMap();
   });
@@ -408,7 +418,6 @@ async function runLesson(lesson) {
   }
   if (controller.signal.aborted) return;
   updateProgress(steps.length);
-  controller.abort();
   // perfect score possible in typing-only levels (for the stars)
   const max = maxFor(steps.filter((s) => s.type === "type").reduce((n, s) => n + [...String(s.text)].length, 0));
   showEnd(lesson, index, total, ctx.score, max);
@@ -426,6 +435,7 @@ function computeStars(lesson, total, score, max) {
 }
 
 function showEnd(lesson, index, total, score, max) {
+  const { signal } = newScreen();
   const accuracy = total.correct + total.errors ? Math.round((total.correct / (total.correct + total.errors)) * 100) : 100;
   const minutes = total.time / 60000;
   const speed = minutes > 0 ? Math.round(total.correct / 5 / minutes) : 0;
@@ -470,11 +480,15 @@ function showEnd(lesson, index, total, score, max) {
       </div>`;
     app.querySelector(".mascot").dataset.mood = "party";
   }, "forward").then(() => {
+    if (signal.aborted) return;
     play("victory");
     confetti({ count: 60 + stars * 40 });
     const counter = app.querySelector("[data-count-to]");
     if (counter) countUp(counter, Number(counter.dataset.countTo));
-    if (lesson.final && !challenge) setTimeout(() => openBadge(true), 1400);
+    if (lesson.final && !challenge) {
+      const timer = setTimeout(openBadge, 1400);
+      signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
+    }
   });
 }
 
@@ -502,10 +516,11 @@ function countUp(el, to) {
    Final badge
    ============================================================ */
 
-async function openBadge(isNew) {
+async function openBadge() {
   const b = texts.badge;
   let saved = load("badge");
-  if (isNew || !saved) {
+  // The badge is won once: doing the last lesson again keeps its animal and date
+  if (!saved) {
     saved = {
       animal: Math.floor(Math.random() * b.animals.length),
       date: new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }),
