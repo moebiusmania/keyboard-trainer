@@ -86,9 +86,10 @@
   font-family: var(--font-headings);
   font-weight: 700;
   font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
-  transition: opacity 250ms, scale 300ms var(--spring);
+  transition: opacity 250ms, scale 300ms var(--spring), visibility 250ms;
 
   .player[data-state="playing"] & {
+    visibility: hidden;
     opacity: 0;
     scale: 0.6;
     pointer-events: none;

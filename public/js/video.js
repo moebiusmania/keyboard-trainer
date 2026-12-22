@@ -97,6 +97,8 @@ function render(t) {
   timeLabel.textContent = `${format(time)} / ${format(duration)}`;
 }
 
+let frameId = 0;
+
 function frame(now) {
   if (!playing) return;
   const elapsed = last === null ? 0 : (now - last) / 1000;
@@ -116,7 +118,7 @@ function frame(now) {
   }
   render(t);
   if (time >= duration) return stop(true);
-  requestAnimationFrame(frame);
+  frameId = requestAnimationFrame(frame);
 }
 
 function fire(name) {
@@ -125,6 +127,7 @@ function fire(name) {
 }
 
 function start() {
+  if (playing) return;
   if (time >= duration) seek(0);
   playing = true;
   started = true;
@@ -132,12 +135,13 @@ function start() {
   player.dataset.state = "playing";
   playButton.setAttribute("aria-label", playButton.dataset.pause);
   speak(current);
-  requestAnimationFrame(frame);
+  frameId = requestAnimationFrame(frame);
   drawFilm();
 }
 
 function stop(ended = false) {
   playing = false;
+  cancelAnimationFrame(frameId);
   player.dataset.state = ended ? "ended" : "paused";
   playButton.setAttribute("aria-label", playButton.dataset.play);
   silence();
@@ -253,7 +257,11 @@ document.querySelectorAll(".player-tick").forEach((tick, i) => {
   tick.style.setProperty("--at", scenes[i + 1].start / duration);
 });
 
-startButton.addEventListener("click", start);
+startButton.addEventListener("click", () => {
+  start();
+  // The big button disappears: from here on, SPACE has to pause
+  playButton.focus({ preventScroll: true });
+});
 playButton.addEventListener("click", toggle);
 stage.addEventListener("click", (e) => {
   if (e.target === stage || svg.contains(e.target) || e.target === film) toggle();
