@@ -66,6 +66,11 @@ a {
   border-radius: var(--radius-small);
 }
 
+/* Titles that receive the focus from the scripts when the screen changes */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 [hidden] {
   display: none !important;
 }

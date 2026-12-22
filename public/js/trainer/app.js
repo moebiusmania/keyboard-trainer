@@ -155,7 +155,8 @@ function refreshPlayer() {
   if (el) el.innerHTML = boardPlayerHtml();
 }
 
-function showMap(direction = "back") {
+/** `played` is the lesson just left: the focus goes back to its stop */
+function showMap(direction = "back", played = null) {
   newScreen();
   const p = progress();
   const next = lessons.find((l) => !p[l.order] && unlocked(l, p));
@@ -180,6 +181,7 @@ function showMap(direction = "back") {
         ${challenge ? boardHtml(p) : ""}
       </div>`;
     drawTrail();
+    if (played) app.querySelector(`[data-lesson="${played.order}"]`)?.focus();
   }, direction);
 }
 
@@ -271,7 +273,7 @@ app.addEventListener("click", (e) => {
     case "reset":
       if (confirm(texts.board_confirm)) {
         remove(progressKey);
-        showMap();
+        showMap("back", lessons[0]);
       }
       break;
   }
@@ -317,7 +319,7 @@ async function runLesson(lesson) {
       <div class="screen screen-lesson">
         <div class="lesson-bar">
           <button type="button" class="button button--small" data-exit aria-keyshortcuts="Escape">← ${esc(texts.exit)}</button>
-          <p class="lesson-name"><span aria-hidden="true">${lesson.emoji}</span> ${esc(texts.lesson)} ${lesson.order}: ${esc(lesson.title)}</p>
+          <p class="lesson-name" tabindex="-1"><span aria-hidden="true">${lesson.emoji}</span> ${esc(texts.lesson)} ${lesson.order}: ${esc(lesson.title)}</p>
           <div class="progress" role="progressbar" aria-label="${esc(texts.step)}" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="0">
             <span class="progress-fill"></span>
           </div>
@@ -336,6 +338,8 @@ async function runLesson(lesson) {
           <div class="tools-hands"></div>
         </div>
       </div>`;
+    // Not on a button: SPACE and ENTER have to start the exercise
+    app.querySelector(".lesson-name").focus();
   }, "forward");
   if (controller.signal.aborted) return;
 
@@ -385,7 +389,7 @@ async function runLesson(lesson) {
 
   const exit = () => {
     play("page");
-    showMap();
+    showMap("back", lesson);
   };
   screen.querySelector("[data-exit]").addEventListener("click", exit);
   document.addEventListener("keydown", (e) => {
@@ -465,16 +469,16 @@ function showEnd(lesson, index, total, score, max) {
 
   transition(() => {
     app.innerHTML = `
-      <div class="screen screen-end">
+      <div class="screen screen-end" data-lesson="${lesson.order}">
         <div class="end-card">
           <div class="end-mascot">${mascotHtml}</div>
-          <h2>${esc(texts.end_title)}</h2>
-          <p class="end-stars">${starsHtml(stars, true)}<span class="visually-hidden">${fill(texts.stars_label, { n: stars })}</span></p>
+          <h2 tabindex="-1" aria-describedby="end-stars end-text">${esc(texts.end_title)}</h2>
+          <p class="end-stars" id="end-stars">${starsHtml(stars, true)}<span class="visually-hidden">${fill(texts.stars_label, { n: stars })}</span></p>
           ${challenge ? `
             <p class="end-points"><span>${esc(texts.score)}</span><strong data-count-to="${points}">0</strong></p>
             ${record ? `<p class="end-record">🎉 ${esc(texts.record)}</p>` : `<p class="end-record-old">${esc(fill(texts.previous_record, { points: before.points.toLocaleString("it-IT") }))}</p>`}
           ` : ""}
-          <p class="end-text">${esc(endText)}</p>
+          <p class="end-text" id="end-text">${esc(endText)}</p>
           <div class="end-buttons">
             ${next && !lesson.final ? `<button type="button" class="button button--large button--tint" data-go="${next.order}">${esc(texts.next)} →</button>` : ""}
             <button type="button" class="button" data-go="${lesson.order}">↻ ${esc(texts.redo)}</button>
@@ -483,6 +487,8 @@ function showEnd(lesson, index, total, score, max) {
         </div>
       </div>`;
     app.querySelector(".mascot").dataset.mood = "party";
+    // The title, so it is read aloud and the last keys typed cannot press a button by mistake
+    app.querySelector(".end-card h2").focus();
   }, "forward").then(() => {
     if (signal.aborted) return;
     play("victory");
@@ -502,7 +508,7 @@ app.addEventListener("click", (e) => {
     runLesson(lessons.find((l) => String(l.order) === go.dataset.go));
     return;
   }
-  if (e.target.closest(".screen-end [data-map]")) showMap();
+  if (e.target.closest(".screen-end [data-map]")) showMap("back", lessons.find((l) => String(l.order) === app.querySelector(".screen-end").dataset.lesson));
 });
 
 function countUp(el, to) {
@@ -578,7 +584,7 @@ async function openBadge() {
   });
   modal.addEventListener("close", () => {
     setTimeout(() => modal.remove(), 400);
-    if (!app.querySelector(".screen-map")) showMap();
+    if (!app.querySelector(".screen-map")) showMap("back", lessons.at(-1));
   });
   modal.showModal();
   play("victory");
