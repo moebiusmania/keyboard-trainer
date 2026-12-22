@@ -28,15 +28,25 @@ export async function stopwatch(step, ctx) {
   ctx.hud.set("time", formatTime(duration));
 
   let i = 0;
+  // Measured once and not at every key, which would compute the layout each time
+  let positions = [];
+  let margin = 0;
   const scroll = () => {
-    cells.forEach((c, k) => c.classList.toggle("current", k === i));
-    const x = cells[i].offsetLeft - tape.clientWidth * 0.3;
-    line.style.translate = `${-Math.max(0, x)}px 0`;
+    cells[i - 1]?.classList.remove("current");
+    cells[i].classList.add("current");
+    line.style.translate = `${-Math.max(0, positions[i] - margin)}px 0`;
   };
-  scroll();
+  const measure = () => {
+    positions = cells.map((c) => c.offsetLeft);
+    margin = tape.clientWidth * 0.3;
+    if (i < cells.length) scroll();
+  };
+  measure();
+  addEventListener("resize", measure, { signal: ctx.signal });
 
   if (!(await countdown(ctx, ctx.texts.stopwatch_ready))) return { correct: 0, errors: 0, time: 0 };
 
+  measure(); // by now the fonts have arrived
   return new Promise((end) => {
     const elapsed = gameClock(ctx.signal);
     let correct = 0;

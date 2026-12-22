@@ -46,7 +46,8 @@ export function type(step, ctx) {
     }
 
     function update() {
-      cells.forEach((c, k) => c.classList.toggle("current", k === i));
+      cells[i - 1]?.classList.remove("current");
+      cells[i].classList.add("current");
       clearTimeout(hintTimer);
       if (lateHint && errorsHere === 0) {
         ctx.keyboard.clear();

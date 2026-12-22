@@ -24,9 +24,10 @@ updateButton();
 // When online, it checks whether a new version has been deployed: at startup,
 // when the app comes back to the foreground or online, and every hour.
 // A new version is saved in the background and used from the next page.
-if ("serviceWorker" in navigator) {
+// It is registered once the page has loaded, so saving the copy does not slow it down.
+function installApp() {
   navigator.serviceWorker
-    .register(new URL("../sw.js", import.meta.url), { updateViaCache: "none" })
+    .register(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sw.js`, { updateViaCache: "none" })
     .then((registration) => {
       const check = () => {
         if (navigator.onLine) registration.update().catch(() => {});
@@ -38,4 +39,9 @@ if ("serviceWorker" in navigator) {
       setInterval(check, 60 * 60 * 1000);
     })
     .catch(() => {});
+}
+
+if ("serviceWorker" in navigator) {
+  if (document.readyState === "complete") installApp();
+  else addEventListener("load", installApp, { once: true });
 }

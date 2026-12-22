@@ -822,7 +822,6 @@ html[data-direction="back"]::view-transition-new(screen) {
 }
 
 .drop {
-  --p: 0;
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: var(--x);
@@ -835,7 +834,6 @@ html[data-direction="back"]::view-transition-new(screen) {
   border: var(--border);
   border-radius: 1rem 1rem 1rem 0.2rem;
   box-shadow: var(--shadow-small);
-  translate: 0 calc(var(--p) * (100cqb - 2.2rem - 100%));
 
   & .done {
     color: var(--dark-green);
@@ -954,12 +952,27 @@ html[data-direction="back"]::view-transition-new(screen) {
   inline-size: min(100%, 36rem);
   padding: 2rem;
   text-align: center;
-  background:
-    repeating-conic-gradient(from var(--rotation), color-mix(in oklch, var(--tint) 55%, var(--white)) 0 15deg, var(--white) 15deg 30deg);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--white);
   border: var(--border);
   border-radius: calc(var(--radius) * 1.5);
   box-shadow: 0.5rem 0.6rem 0 var(--ink);
-  animation: rays 20s linear infinite;
+
+  /* The rays are a big square that turns: unlike an animated gradient, it is painted only once */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 64rem;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(color-mix(in oklch, var(--tint) 55%, var(--white)) 0 15deg, var(--white) 15deg 30deg);
+    animation: rays 20s linear infinite;
+  }
 
   & h2 {
     padding: 0.2em 0.8em;
@@ -972,7 +985,7 @@ html[data-direction="back"]::view-transition-new(screen) {
 }
 
 @keyframes rays {
-  to { --rotation: 360deg; }
+  to { rotate: 360deg; }
 }
 
 .end-mascot .mascot {

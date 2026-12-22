@@ -18,6 +18,7 @@ export function confetti({ count = 140, duration = 3200 } = {}) {
     canvas.height = innerHeight * dpr;
   }
   resize();
+  addEventListener("resize", resize);
 
   const pieces = Array.from({ length: count }, () => ({
     x: innerWidth / 2 + (Math.random() - 0.5) * innerWidth * 0.3,
@@ -33,17 +34,21 @@ export function confetti({ count = 140, duration = 3200 } = {}) {
   }));
 
   const start = performance.now();
+  let last = start;
   function frame(now) {
     const t = now - start;
+    // How many 60 Hz frames have passed: same speed on every screen
+    const step = Math.min(Math.max(0, now - last), 100) / (1000 / 60);
+    last = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     ctx.globalAlpha = Math.max(0, 1 - Math.max(0, t - duration + 800) / 800);
     for (const p of pieces) {
-      p.vy += 0.45;
-      p.vx *= 0.99;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.spin += p.vSpin;
+      p.vy += 0.45 * step;
+      p.vx *= 0.99 ** step;
+      p.x += p.vx * step;
+      p.y += p.vy * step;
+      p.spin += p.vSpin * step;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.spin);
@@ -58,8 +63,12 @@ export function confetti({ count = 140, duration = 3200 } = {}) {
       }
       ctx.restore();
     }
-    if (t < duration) requestAnimationFrame(frame);
-    else canvas.remove();
+    if (t < duration) {
+      requestAnimationFrame(frame);
+    } else {
+      removeEventListener("resize", resize);
+      canvas.remove();
+    }
   }
   requestAnimationFrame(frame);
 }

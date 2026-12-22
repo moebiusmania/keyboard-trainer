@@ -1,49 +1,28 @@
 // Service worker: makes the site installable and playable offline.
-// Generated at build time so the precache lists every published page and file;
-// VERSION is filled in by astro.config.mjs with a hash of the whole site, so it changes
-// (and installed apps update their offline copy) only when something is deployed.
+// VERSION and PRECACHE are filled in by astro.config.mjs at the end of the build, when the
+// names of all the published files are known: they change (and installed apps update their
+// offline copy) only when something is deployed.
 import type { APIRoute } from "astro";
-import { readdirSync } from "node:fs";
-import { published } from "../lib/site.ts";
 
-function publicFiles(dir: string, prefix = ""): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory()
-      ? publicFiles(`${dir}/${entry.name}`, `${prefix}/${entry.name}`)
-      : [`${prefix}/${entry.name}`]
-  );
-}
-
-// While developing, every start of the server is a new version
-const version = import.meta.env.DEV ? Date.now().toString(16) : "__VERSION__";
-
-export const GET: APIRoute = () => {
-  const pages = published
-    .map((page) => page.url as string)
-    .filter((url) => url.endsWith("/"))
-    .sort();
-
-  const files = publicFiles("public")
-    .filter((file) => !file.endsWith(".html") && !file.endsWith(".svg") || file === "/favicon.svg")
-    .filter((file) => file !== "/social-preview.png")
-    .sort();
-
-  // Paths relative to the service worker, so they also work in a subfolder
-  const precache = [...pages, ...files].map((path) => "." + path);
-
-  const body = `const VERSION = "${version}";
+const body = `const VERSION = "__VERSION__";
 // The caches are shared by every site on the same domain (e.g. all the projects on
 // user.github.io): only the ones starting with this prefix belong to this app
 const PREFIX = "tasto-dopo-tasto-";
 const CACHE = PREFIX + VERSION;
-const FONTS = PREFIX + "fonts";
-const PRECACHE = ${JSON.stringify(precache, null, 2)};
+const PRECACHE = "__PRECACHE__";
+// How long a page can wait for a slow network, if there is a saved copy
+const PATIENCE = 3000;
+
+// Styles, scripts and fonts have a hash of their content in the name: they never change
+const isHashed = (path) => path.includes("/_astro/");
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
       // "reload" skips the HTTP cache, so the new version never saves old files
-      .then((cache) => cache.addAll(PRECACHE.map((path) => new Request(path, { cache: "reload" }))))
+      .then((cache) => cache.addAll(
+        PRECACHE.map((path) => new Request(path, { cache: isHashed(path) ? "default" : "reload" })),
+      ))
       .then(() => self.skipWaiting()),
   );
 });
@@ -53,53 +32,56 @@ self.addEventListener("activate", (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key.startsWith(PREFIX) && key !== CACHE && key !== FONTS)
+          .filter((key) => key.startsWith(PREFIX) && key !== CACHE)
           .map((key) => caches.delete(key)),
       ))
       .then(() => self.clients.claim()),
   );
 });
 
+/** From the network, saving a copy; "no-cache" so the HTTP cache cannot give back an old file */
+async function fromNetwork(event, cache, options) {
+  const response = await fetch(event.request, options);
+  if (response.ok && !new URL(event.request.url).search) {
+    const copy = response.clone();
+    event.waitUntil(cache.put(event.request, copy).catch(() => {}));
+  }
+  return response;
+}
+
+async function hashedFile(event) {
+  const cache = await caches.open(CACHE);
+  return (await cache.match(event.request)) ?? fromNetwork(event, cache);
+}
+
+/** The network first, so updates show up right away; the copy if it is missing, slow or broken */
+async function freshFile(event) {
+  const { request } = event;
+  const cache = await caches.open(CACHE);
+  const network = fromNetwork(event, cache, { cache: "no-cache" });
+  event.waitUntil(network.catch(() => {}));
+
+  const saved = await cache.match(request, { ignoreSearch: true });
+  if (saved) {
+    const late = new Promise((resolve) => setTimeout(resolve, PATIENCE));
+    const response = await Promise.race([network, late]).catch(() => null);
+    return response && response.status < 500 ? response : saved;
+  }
+  try {
+    return await network;
+  } catch (error) {
+    if (request.mode !== "navigate") throw error;
+    return (await cache.match("./")) ?? Response.error();
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET") return;
   const url = new URL(request.url);
-
-  // Fonts: from the cache, refreshed in the background
-  if (url.hostname === "fonts.bunny.net") {
-    event.respondWith(
-      caches.open(FONTS).then((cache) =>
-        cache.match(request).then((cached) => {
-          const network = fetch(request).then((response) => {
-            if (response.ok || response.type === "opaque") cache.put(request, response.clone());
-            return response;
-          }).catch(() => cached || Response.error());
-          return cached || network;
-        })
-      ),
-    );
-    return;
-  }
-
-  // Pages, styles, scripts and icons: the network first, so updates show up
-  // right away (also while developing); the cache when offline
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, copy));
-          return response;
-        })
-        .catch(() =>
-          caches.open(CACHE).then((cache) =>
-            cache.match(request, { ignoreSearch: true })
-              .then((cached) => cached || (request.mode === "navigate" ? cache.match("./") : Response.error()))
-          )
-        ),
-    );
-  }
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  event.respondWith(isHashed(url.pathname) ? hashedFile(event) : freshFile(event));
 });
 `;
-  return new Response(body, { headers: { "Content-Type": "text/javascript; charset=utf-8" } });
-};
+
+export const GET: APIRoute = () =>
+  new Response(body, { headers: { "Content-Type": "text/javascript; charset=utf-8" } });

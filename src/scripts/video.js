@@ -53,12 +53,18 @@ const cues = scenes.flatMap((scene) =>
 const animations = svg.getAnimations({ subtree: true }).filter((a) => "animationName" in a);
 animations.forEach((a) => a.pause());
 
+// Only the scene on screen (and the one fading out) is moved, not all of them
+const animationsOf = scenes.map(({ el }) => animations.filter((a) => el.contains(a.effect.target)));
+const commonAnimations = animations.filter((a) => !scenes.some(({ el }) => el.contains(a.effect.target)));
+
 // ---------- Clock ----------
 let time = 0;
 let playing = false;
 let started = false;
 let last = null;
 let sceneIndex = -1;
+let previousScene = -1;
+let shownTime = null;
 let current = null; // caption on screen
 let scrubbing = false;
 
@@ -69,16 +75,19 @@ function format(seconds) {
 
 function render(t) {
   time = Math.max(0, Math.min(duration, t));
-  for (const a of animations) a.currentTime = time * 1000;
-
   const index = Math.max(0, scenes.findIndex((s) => time < s.end));
   const i = time >= duration ? scenes.length - 1 : index;
   if (i !== sceneIndex) {
+    previousScene = sceneIndex;
     sceneIndex = i;
     scenes.forEach((s, n) => s.el.classList.toggle("is-on", n === i));
     chapterButtons.forEach((b, n) => (n === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
     player.toggleAttribute("data-film", scenes[i].film);
     drawFilm();
+  }
+
+  for (const list of [commonAnimations, animationsOf[i], animationsOf[previousScene] ?? []]) {
+    for (const a of list) a.currentTime = time * 1000;
   }
 
   const next = captions.find((c) => time >= c.start && time < c.end) ?? null;
@@ -93,8 +102,12 @@ function render(t) {
 
   progress.value = time;
   progress.style.setProperty("--progress", time / duration);
-  progress.setAttribute("aria-valuetext", `${format(time)} / ${format(duration)}`);
-  timeLabel.textContent = `${format(time)} / ${format(duration)}`;
+  const text = `${format(time)} / ${format(duration)}`;
+  if (text !== shownTime) {
+    shownTime = text;
+    progress.setAttribute("aria-valuetext", text);
+    timeLabel.textContent = text;
+  }
 }
 
 let frameId = 0;

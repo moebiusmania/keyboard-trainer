@@ -96,7 +96,7 @@ export async function rain(step, ctx) {
 
       for (const d of [...drops]) {
         const p = (now - d.born) / d.fall;
-        d.el.style.setProperty("--p", p.toFixed(4));
+        d.el.style.translate = `0 calc(${p.toFixed(4)} * (100cqb - 2.2rem - 100%))`;
         if (p >= 1) {
           removeDrop(d, "landed");
           lives--;

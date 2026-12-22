@@ -294,7 +294,8 @@ function createHud(element) {
     set(item, value, effect) {
       const el = element.querySelector(`[data-hud="${item}"]`);
       if (!el) return;
-      el.querySelector(".hud-value").textContent = value;
+      const output = el.querySelector(".hud-value");
+      if (output.textContent !== value) output.textContent = value;
       if (effect) {
         el.classList.remove("up", "down");
         void el.offsetWidth;

@@ -56,10 +56,10 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 | Generatore di siti statici | [Astro](https://astro.build) 7 (componenti `.astro`) |
 | Contenuti | Markdown con frontmatter YAML |
 | Stili | CSS vanilla moderno, senza preprocessori né framework |
-| Interattività | JavaScript con moduli ES nativi, senza bundler e senza dipendenze |
+| Interattività | JavaScript con moduli ES, senza dipendenze; lo raggruppa Astro |
 | Grafica | SVG inline (illustrazioni, mascotte, manine), Canvas (coriandoli, distintivo) |
 | Suoni | Web Audio API, suoni sintetizzati al momento |
-| Font | Fredoka e Andika da [Bunny Fonts](https://fonts.bunny.net) |
+| Font | Fredoka e Andika, dentro il progetto (`src/fonts/`) |
 | Salvataggi | `localStorage` del browser |
 
 ## Requisiti
@@ -89,19 +89,13 @@ Su GitHub Pages ci pensa il workflow `.github/workflows/pages.yml`: a ogni push 
 
 ```text
 .
-├── astro.config.mjs      # configurazione di Astro (indirizzo del sito, versione del service worker)
+├── astro.config.mjs      # configurazione di Astro (indirizzo del sito, versione e file del service worker)
 ├── package.json          # dipendenze e comandi
 ├── docs/                 # immagini per questo README
 ├── scripts/icons.ts      # disegna le icone PNG dagli SVG
 ├── public/               # file copiati così come sono
 │   ├── icons/            # icone PNG dell'app (generate)
-│   ├── manifest.webmanifest # manifest dell'app installabile
-│   ├── js/
-│   │   ├── common.js     # codice di tutte le pagine
-│   │   ├── story.js      # presentazione
-│   │   ├── trainer/      # motore di allenamento e sfida (input, punteggio)
-│   │   └── lib/          # tastiera, mani, suoni, coriandoli, distintivo, salvataggi...
-│   └── styles/           # CSS diviso per livelli (@layer)
+│   └── manifest.webmanifest # manifest dell'app installabile
 └── src/
     ├── index.md          # home
     ├── story/            # presentazione e slide (pagina /storia/)
@@ -109,9 +103,17 @@ Su GitHub Pages ci pensa il workflow `.github/workflows/pages.yml`: a ogni push 
     ├── challenge/        # trainer e livelli (pagina /sfida/)
     ├── texts/            # testi comuni dell'interfaccia
     ├── icons/            # SVG di partenza delle icone dell'app
+    ├── scripts/
+    │   ├── common.js     # codice di tutte le pagine
+    │   ├── story.js      # presentazione
+    │   ├── video.js      # lettore dei video
+    │   ├── trainer/      # motore di allenamento e sfida (input, punteggio)
+    │   └── lib/          # tastiera, mani, suoni, coriandoli, distintivo, salvataggi...
+    ├── styles/           # CSS diviso per livelli (@layer)
+    ├── fonts/            # font Fredoka e Andika, con le loro licenze
     ├── pages/
     │   ├── [...path].astro # una pagina per ogni file Markdown pubblicato
-    │   └── sw.js.ts      # service worker, generato con l'elenco dei file da salvare
+    │   └── sw.js.ts      # service worker: app installabile e copia per l'uso offline
     ├── layouts/          # home, story, trainer, base
     ├── components/       # mascotte, SVG delle slide e delle icone
     └── lib/site.ts       # legge i file Markdown e i _data.yml, Markdown, indirizzi
@@ -119,7 +121,7 @@ Su GitHub Pages ci pensa il workflow `.github/workflows/pages.yml`: a ogni push 
 
 ## Dove sono i testi
 
-Tutti i testi stanno in file Markdown con frontmatter YAML dentro `src/`, così chi insegna può modificarli senza toccare il codice. Il codice sta in `src/layouts/`, `src/components/`, `public/js/` e `public/styles/`.
+Tutti i testi stanno in file Markdown con frontmatter YAML dentro `src/`, così chi insegna può modificarli senza toccare il codice. Il codice sta in `src/layouts/`, `src/components/`, `src/scripts/` e `src/styles/`.
 
 Nomi di file, cartelle, chiavi del frontmatter e codice sono in inglese; i testi che si leggono sul sito restano in italiano. Gli indirizzi delle pagine (`/storia/`, `/allenamento/`, `/sfida/`) sono fissati con `url` nel frontmatter dei rispettivi `index.md`.
 
@@ -171,10 +173,10 @@ Nella sfida, se un livello non ha `stars`, le soglie si calcolano da sole in bas
 ## Scelte tecniche
 
 - **CSS vanilla moderno**: `@layer`, nesting nativo, colori `oklch()` e `color-mix()`, container queries (anche di dimensione, per il cielo dei giochi), `:has()`, `@property` per animare variabili, `@starting-style`, funzioni trigonometriche `sin()`/`cos()`, animazioni legate allo scroll (`animation-timeline: view()`) e View Transitions, sia tra le pagine (`@view-transition`) sia dentro la pagina (slide e schermate del trainer). Con `prefers-reduced-motion` le animazioni si spengono.
-- **JavaScript**: moduli ES nativi, senza bundler e senza dipendenze.
+- **JavaScript**: moduli ES senza dipendenze. Astro raggruppa script e stili in pochi file, con un hash del contenuto nel nome: il browser li può conservare per sempre, e dopo un aggiornamento non mescola mai file vecchi e nuovi.
 - **SVG** per illustrazioni, mascotte e manine. **Canvas** per coriandoli e distintivo. **Web Audio** per i suoni, sintetizzati, senza file audio.
-- **Font** da [Bunny Fonts](https://fonts.bunny.net): Fredoka per i titoli e l'interfaccia, Andika (pensato per chi impara a leggere) per le lettere da scrivere.
-- **App installabile (PWA)**: con il manifest e il service worker il sito si può aggiungere alla schermata Home o installare dal browser, e funziona anche senza connessione. Pagine, stili e script arrivano prima dalla rete (così gli aggiornamenti si vedono subito) e, senza connessione, dalla copia salvata; i font dalla cache, rinnovata in background. La versione del service worker è un hash di tutto il sito: quando si pubblica una modifica, l'app installata se ne accorge (all'avvio, quando torna in primo piano o online, e ogni ora), scarica in background la nuova copia per l'uso offline e la usa dalla pagina successiva.
+- **Font** serviti dal sito stesso, senza chiamare altri server: Fredoka per i titoli e l'interfaccia, Andika (pensato per chi impara a leggere) per le lettere da scrivere. Hanno la licenza SIL Open Font License (testi in `src/fonts/`).
+- **App installabile (PWA)**: con il manifest e il service worker il sito si può aggiungere alla schermata Home o installare dal browser, e funziona anche senza connessione. Le pagine arrivano prima dalla rete (così gli aggiornamenti si vedono subito) e, senza connessione o se la rete ci mette più di 3 secondi, dalla copia salvata; stili, script e font, che non cambiano mai, direttamente dalla copia. La versione del service worker è un hash di tutto il sito: quando si pubblica una modifica, l'app installata se ne accorge (all'avvio, quando torna in primo piano o online, e ogni ora), scarica in background la nuova copia per l'uso offline e la usa dalla pagina successiva.
 - **Contenuti separati dal codice**: lezioni, livelli e slide sono file Markdown, quindi si aggiungono o si correggono senza programmare.
 
 ## Privacy

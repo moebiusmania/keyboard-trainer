@@ -1,9 +1,3 @@
-@property --rotation {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 @property --progress {
   syntax: "<number>";
   inherits: true;

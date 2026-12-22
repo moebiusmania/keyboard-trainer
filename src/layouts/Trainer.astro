@@ -11,7 +11,7 @@ const textsData = texts.badge?.challenge_url
   ? { ...texts, badge: { ...texts.badge, challenge_url: url(texts.badge.challenge_url) } }
   : texts;
 ---
-<Base page={page} script="/js/trainer/app.js">
+<Base page={page}>
 <section class="trainer" data-mode={mode} data-color={color}>
   <header class="page-header">
     <h1 style={`view-transition-name: title-${area}`}>{title}</h1>
@@ -45,4 +45,8 @@ const textsData = texts.badge?.challenge_url
     })),
   })}></script>
 </section>
+
+<script>
+  import "../scripts/trainer/app.js";
+</script>
 </Base>

@@ -3,6 +3,7 @@
    :has(), @property, @starting-style and View Transitions. */
 @layer tokens, base, layout, components, pages, utilities;
 
+@import url("fonts.css");
 @import url("tokens.css") layer(tokens);
 @import url("base.css") layer(base);
 @import url("layout.css") layer(layout);

@@ -1,9 +1,13 @@
 // Sound effects synthesized with Web Audio: no files to download.
 let context;
+let idle;
 
 function audio() {
   context ??= new AudioContext();
   if (context.state === "suspended") context.resume();
+  // After a while without sounds the audio thread can rest
+  clearTimeout(idle);
+  idle = setTimeout(() => context.suspend(), 10_000);
   return context;
 }
 

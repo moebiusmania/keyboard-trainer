@@ -8,7 +8,7 @@ const { page } = Astro.props;
 const { title, color, texts, scenes } = page;
 const Scenes = { typewriter: Typewriter, "computer-keyboard": ComputerKeyboard }[page.scenes_file as string];
 ---
-<Base page={page} script="/js/video.js">
+<Base page={page}>
 <section class="video-page" data-color={color}>
   <header class="page-header">
     <h1>{title}</h1>
@@ -81,4 +81,8 @@ const Scenes = { typewriter: Typewriter, "computer-keyboard": ComputerKeyboard }
 
   <script is:inline type="application/json" id="video-data" set:html={json(scenes)}></script>
 </section>
+
+<script>
+  import "../scripts/video.js";
+</script>
 </Base>
