@@ -16,7 +16,6 @@ texts:
   greeting: "{name}, la sfida ti aspetta! Scegli un livello. 👇"
   greeting_anonymous: "Pronti per la sfida? Scegli un livello! 👇"
   change_name: Non sei {name}?
-  locked: Finisci il livello precedente per sbloccare questo!
   lesson: Livello
   new_keys: "Si allena:"
   start: Gioca
@@ -66,7 +65,7 @@ texts:
   board_title: La bacheca dei record
   board_total: Punti totali
   board_stars: Stelle raccolte
-  board_empty: Ancora nessun record. Gioca il primo livello!
+  board_empty: Ancora nessun record. Scegli un livello e gioca!
   board_player: "Chi gioca: {name}"
   board_export: Salva l'immagine
   board_file_name: record-tasto-dopo-tasto

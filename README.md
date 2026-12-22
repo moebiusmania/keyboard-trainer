@@ -34,7 +34,7 @@ Si impara a scrivere con dieci dita giocando, guidati da **Tastino**, il tasto p
 
 1. **Storia** (`/storia/`): sei slide sulla nascita della tastiera, dalla scrittura a mano alle tastiere virtuali. Si sfogliano con le frecce ← → della tastiera, con i bottoni sullo schermo o scorrendo col dito.
 2. **Allenamento** (`/allenamento/`): nove lezioni guidate, circa 35 minuti in tutto, con la tastiera italiana e le manine colorate che mostrano quale dito usare. Alla fine si vince un distintivo, che si può scaricare in PNG.
-3. **Sfida** (`/sfida/`): otto livelli di livello intermedio, con punti, moltiplicatore, stelle e una bacheca dei record.
+3. **Sfida** (`/sfida/`): otto livelli di livello intermedio, tutti aperti fin da subito, con punti, moltiplicatore, stelle e una bacheca dei record.
 
 | Allenamento | Sfida |
 | --- | --- |

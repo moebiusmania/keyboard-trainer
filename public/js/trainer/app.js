@@ -28,7 +28,9 @@ const progressKey = `${data.area}:progress`;
 const progress = () => load(progressKey, {});
 const playerName = () => load("name", "");
 const introOf = (lesson) => document.querySelector(`template[data-intro="${lesson.order}"]`)?.innerHTML ?? "";
-const unlocked = (lesson, p = progress()) => lesson.order === lessons[0].order || Boolean(p[lessons[lessons.indexOf(lesson) - 1]?.order]);
+// The challenge levels are all open from the start; the training lessons open one after the other
+const unlocked = (lesson, p = progress()) =>
+  challenge || lesson.order === lessons[0].order || Boolean(p[lessons[lessons.indexOf(lesson) - 1]?.order]);
 
 /* ============================================================
    Lesson map
