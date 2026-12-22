@@ -33,11 +33,13 @@ export function balloons(step, ctx) {
     let last;
     let finished = false;
     let stop = () => {};
+    const visibility = new AbortController();
 
     const close = () => {
       if (finished) return;
       finished = true;
       stop();
+      visibility.abort();
       clearTimeout(timer);
       ctx.keyboard.clear();
       ctx.hands.highlight([]);
@@ -74,6 +76,15 @@ export function balloons(step, ctx) {
       update();
       if (launched < count) timer = setTimeout(launch, interval);
     }
+
+    // While the page is hidden the balloons wait in mid-air
+    document.addEventListener("visibilitychange", () => {
+      clearTimeout(timer);
+      for (const { el } of alive) {
+        for (const animation of el.getAnimations()) document.hidden ? animation.pause() : animation.play();
+      }
+      if (!document.hidden && launched < count) timer = setTimeout(launch, interval);
+    }, { signal: visibility.signal });
 
     stop = listenKeys(ctx, (e) => {
       const b = alive.find((v) => v.letter === e.key);

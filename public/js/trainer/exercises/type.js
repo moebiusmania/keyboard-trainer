@@ -1,5 +1,6 @@
 import { esc, inline, pause, pick } from "../../lib/text.js";
 import { play } from "../../lib/sounds.js";
+import { gameClock } from "../clock.js";
 import { listenKeys } from "../input.js";
 
 const HINT_DELAY = 3000;
@@ -32,7 +33,7 @@ export function type(step, ctx) {
     let correct = 0;
     let errors = 0;
     let errorsHere = 0;
-    let start = null;
+    let elapsed = null; // starts with the first correct key
     let hintTimer;
 
     ctx.signal.addEventListener("abort", () => {
@@ -63,7 +64,7 @@ export function type(step, ctx) {
       if (i >= text.length) return;
       const cell = cells[i];
       if (e.key === text[i]) {
-        start ??= performance.now();
+        elapsed ??= gameClock(ctx.signal);
         ctx.keyboard.pressed(e, true);
         cell.classList.remove("current", "wrong");
         cell.classList.add("done");
@@ -78,7 +79,7 @@ export function type(step, ctx) {
         }
         clearTimeout(hintTimer);
         stop();
-        const time = performance.now() - start;
+        const time = elapsed();
         ctx.keyboard.clear();
         ctx.hands.highlight([]);
         ctx.react(pick(ctx.texts.praise), "party");

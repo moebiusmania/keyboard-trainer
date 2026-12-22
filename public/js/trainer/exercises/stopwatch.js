@@ -1,4 +1,5 @@
 import { play } from "../../lib/sounds.js";
+import { gameClock } from "../clock.js";
 import { listenKeys } from "../input.js";
 import { countdown, formatTime } from "./countdown.js";
 import { textToCells } from "./type.js";
@@ -37,7 +38,7 @@ export async function stopwatch(step, ctx) {
   if (!(await countdown(ctx, ctx.texts.stopwatch_ready))) return { correct: 0, errors: 0, time: 0 };
 
   return new Promise((end) => {
-    const start = performance.now();
+    const elapsed = gameClock(ctx.signal);
     let correct = 0;
     let errors = 0;
     let wordsDone = 0;
@@ -58,7 +59,7 @@ export async function stopwatch(step, ctx) {
 
     const clock = () => {
       if (finished) return;
-      const left = duration - (performance.now() - start) / 1000;
+      const left = duration - elapsed() / 1000;
       ctx.hud.set("time", formatTime(left), left <= 10 ? "down" : null);
       if (left <= 0) finish();
       else setTimeout(clock, 250);

@@ -1,5 +1,6 @@
 import { element, esc } from "../../lib/text.js";
 import { play } from "../../lib/sounds.js";
+import { gameClock } from "../clock.js";
 import { listenKeys } from "../input.js";
 import { countdown, formatTime } from "./countdown.js";
 
@@ -28,7 +29,7 @@ export async function rain(step, ctx) {
   return new Promise((end) => {
     const drops = [];
     let active = null;
-    let start = performance.now();
+    const clock = gameClock(ctx.signal);
     let nextDrop = 0;
     let finished = false;
     let correct = 0;
@@ -50,7 +51,7 @@ export async function rain(step, ctx) {
         </div>`);
       sky.append(el);
       const fall = Math.max(3800, 9000 - elapsed * 45) / speed;
-      drops.push({ word, el, born: performance.now(), fall, typed: 0 });
+      drops.push({ word, el, born: clock(), fall, typed: 0 });
     }
 
     function removeDrop(d, className) {
@@ -72,7 +73,7 @@ export async function rain(step, ctx) {
       ctx.keyboard.clear();
       ctx.react(reason, "oh");
       drops.forEach((d) => d.el.classList.add("gone"));
-      end({ correct, errors, time: (performance.now() - start), words: wordsDone });
+      end({ correct, errors, time: clock(), words: wordsDone });
     }
 
     ctx.signal.addEventListener("abort", () => {
@@ -80,9 +81,10 @@ export async function rain(step, ctx) {
       end({ correct, errors, time: 0 });
     }, { once: true });
 
-    function loop(now) {
+    function loop() {
       if (finished) return;
-      const elapsed = (now - start) / 1000;
+      const now = clock();
+      const elapsed = now / 1000;
       const left = duration - elapsed;
       ctx.hud.set("time", formatTime(left));
       if (left <= 0) return finish(ctx.texts.time_up);
@@ -139,7 +141,6 @@ export async function rain(step, ctx) {
       updateHint();
     });
 
-    start = performance.now();
     requestAnimationFrame(loop);
   });
 }
